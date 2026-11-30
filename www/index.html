@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=4.0, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Python IDLE &amp; PyCharm — حسن الموسوي (@4crs)</title>
   <style>
     /* ============================================================
@@ -240,6 +240,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
+      touch-action: manipulation;
       height: 100%;
       width: 100%;
       overflow: hidden;
@@ -1143,6 +1144,48 @@
     }
     @media (max-width: 540px) {
       .window-title { display: none; }
+    }
+
+    /* iPhone Safe Area (Dynamic Island & Home Bar) + Compact Mobile Fit */
+    .titlebar {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 6px) !important;
+      padding-bottom: 6px !important;
+    }
+    .statusbar {
+      height: auto !important;
+      min-height: 26px;
+      padding-top: 4px;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 4px) !important;
+    }
+    @media (max-width: 600px) {
+      .titlebar {
+        flex-wrap: wrap !important;
+        justify-content: space-between;
+        row-gap: 5px;
+        padding-inline: 8px !important;
+        overflow-x: visible !important;
+      }
+      .titlebar-left, .titlebar-right { flex-wrap: wrap; gap: 4px; }
+      .dev-credit { font-size: 10px; padding: 2px 7px; }
+      .ide-pill, .top-chip-btn { font-size: 11px; padding: 2px 7px; height: 26px; }
+      .menubar {
+        height: auto !important;
+        flex-wrap: wrap !important;
+        padding: 3px 6px !important;
+        gap: 2px;
+        overflow-x: visible !important;
+      }
+      .menu-trigger { font-size: 11.5px; padding: 3px 7px; }
+      .toolbar {
+        flex-wrap: wrap !important;
+        padding: 5px 6px !important;
+        gap: 4px;
+        overflow-x: visible !important;
+      }
+      .toolbar-group { flex-wrap: wrap; gap: 4px; }
+      .tb-btn { height: 28px; padding: 0 8px; font-size: 11.5px; }
+      .tb-sep { display: none; }
+      .zoom-group { height: 28px; }
     }
   </style>
   <meta name="theme-color" content="#3776ab" />
@@ -3418,22 +3461,26 @@ print(x / y)
       btnRunModule.addEventListener('pointerdown', triggerRunOnce);
       btnRunModule.addEventListener('click', triggerRunOnce);
 
-      // 2-Finger Pinch-to-Zoom on Editor & Shell
+      // Smooth 2-Finger Pinch-to-Zoom (No Double-Tap Zoom!)
       let pinchStartDist = 0, pinchStartZoom = 100;
       [editorPane, shellPane].forEach(pane => {
         pane.addEventListener('touchstart', (e) => {
           if (e.touches.length === 2) {
+            e.preventDefault();
             pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
             pinchStartZoom = settings.zoomPct || 100;
           }
-        }, { passive: true });
+        }, { passive: false });
         pane.addEventListener('touchmove', (e) => {
           if (e.touches.length === 2 && pinchStartDist > 0) {
+            e.preventDefault();
             const cur = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
             setZoom(pinchStartZoom * (cur / pinchStartDist));
           }
+        }, { passive: false });
+        pane.addEventListener('touchend', (e) => {
+          if (e.touches.length < 2) pinchStartDist = 0;
         }, { passive: true });
-        pane.addEventListener('touchend', () => { pinchStartDist = 0; }, { passive: true });
       });
 
       btnFullscreen.addEventListener('click', () => {
