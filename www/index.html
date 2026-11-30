@@ -1,0 +1,3562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=4.0, user-scalable=yes" />
+  <title>Python IDLE &amp; PyCharm — حسن الموسوي (@4crs)</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS: IDLE Light/Dark + PyCharm Light/Darcula
+       ============================================================ */
+    :root {
+      --win-bg: #f0f0f0;
+      --titlebar-bg: #e6e8ec;
+      --titlebar-border: #c9cdd4;
+      --titlebar-text: #1c1e21;
+      --menubar-bg: #f5f6f8;
+      --menubar-border: #d5d8de;
+      --menu-hover: #d4e8ff;
+      --menu-hover-border: #8ec1f8;
+      --dropdown-bg: #ffffff;
+      --dropdown-border: #b8bec8;
+      --dropdown-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+      --toolbar-bg: #f8f9fb;
+      --toolbar-border: #dcdfe5;
+      --sidebar-bg: #f2f4f7;
+      --sidebar-border: #d5d8de;
+      --tab-bg: #e7e9ee;
+      --tab-active-bg: #ffffff;
+      --tab-border: #cfd3db;
+
+      --editor-bg: #ffffff;
+      --editor-fg: #000000;
+      --gutter-bg: #f6f7f9;
+      --gutter-fg: #757c87;
+      --gutter-border: #e1e4e8;
+      --caret-color: #000000;
+      --selection-bg: #b4d5fe;
+      --error-line-bg: rgba(220, 38, 38, 0.16);
+      --error-line-border: #dc2626;
+
+      --shell-bg: #ffffff;
+      --shell-fg: #000000;
+      --shell-prompt: #770000;
+      --shell-stdout: #0000ff;
+      --shell-stderr: #dd0000;
+      --shell-restart: #0000ff;
+      --shell-banner: #222222;
+      --shell-meta: #5a6270;
+
+      /* Exact IDLE Classic Syntax Colors */
+      --syn-keyword: #ff7700;
+      --syn-builtin: #900090;
+      --syn-string: #00aa00;
+      --syn-comment: #dd0000;
+      --syn-def: #0000ff;
+      --syn-number: #000000;
+      --syn-decorator: #900090;
+
+      --statusbar-bg: #eef0f3;
+      --statusbar-border: #cfd3db;
+      --statusbar-fg: #333842;
+      --divider-bg: #d0d4dc;
+      --divider-hover: #3776ab;
+
+      --modal-bg: #f5f6f8;
+      --modal-card: #ffffff;
+      --modal-border: #c6cbd4;
+      --modal-text: #1b1f24;
+      --modal-muted: #586069;
+      --btn-bg: #ffffff;
+      --btn-border: #c0c5ce;
+      --btn-hover: #e6f0fa;
+      --accent: #3776ab;
+      --run-bg: #16a34a;
+      --run-hover: #15803d;
+
+      --code-font: 'Consolas', 'Courier New', 'Menlo', 'Monaco', monospace;
+      --code-size: 14px;
+      --code-lh: 22px;
+    }
+
+    /* IDLE Dark */
+    body[data-ide="idle"][data-theme="dark"] {
+      --win-bg: #181c24;
+      --titlebar-bg: #13171e;
+      --titlebar-border: #2a3140;
+      --titlebar-text: #e8edf5;
+      --menubar-bg: #1c222d;
+      --menubar-border: #2f3848;
+      --menu-hover: #29486e;
+      --menu-hover-border: #4d82c2;
+      --dropdown-bg: #222936;
+      --dropdown-border: #3d485c;
+      --dropdown-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --toolbar-bg: #1b212b;
+      --toolbar-border: #2d3645;
+      --sidebar-bg: #161b23;
+      --sidebar-border: #2b3443;
+      --tab-bg: #171d27;
+      --tab-active-bg: #002240;
+      --tab-border: #2b415e;
+
+      --editor-bg: #002240;
+      --editor-fg: #ffffff;
+      --gutter-bg: #001a33;
+      --gutter-fg: #8aa4c1;
+      --gutter-border: #123456;
+      --caret-color: #ffffff;
+      --selection-bg: #2a5b8c;
+      --error-line-bg: rgba(239, 68, 68, 0.28);
+
+      --shell-bg: #002240;
+      --shell-fg: #ffffff;
+      --shell-prompt: #ff5c5c;
+      --shell-stdout: #bdd4ff;
+      --shell-stderr: #ff6e6e;
+      --shell-restart: #66b2ff;
+      --shell-banner: #d8e5f7;
+      --shell-meta: #9cb2cc;
+
+      --syn-keyword: #ff8c1a;
+      --syn-builtin: #ff55ff;
+      --syn-string: #33e633;
+      --syn-comment: #ff6060;
+      --syn-def: #7aa2ff;
+      --syn-number: #ffee80;
+      --syn-decorator: #ff77ff;
+
+      --statusbar-bg: #13171e;
+      --statusbar-border: #2a3140;
+      --statusbar-fg: #c9d1d9;
+      --divider-bg: #123456;
+      --divider-hover: #ffd43b;
+
+      --modal-bg: #1d232e;
+      --modal-card: #252d3b;
+      --modal-border: #3c475a;
+      --modal-text: #eef2f7;
+      --modal-muted: #a6b2c2;
+      --btn-bg: #283140;
+      --btn-border: #435168;
+      --btn-hover: #354760;
+    }
+
+    /* PyCharm Light */
+    body[data-ide="pycharm"][data-theme="light"] {
+      --win-bg: #f2f3f5;
+      --titlebar-bg: #e7eaef;
+      --titlebar-border: #cfd4dc;
+      --menubar-bg: #f7f8fa;
+      --toolbar-bg: #f7f8fa;
+      --sidebar-bg: #eff1f5;
+      --tab-bg: #ebedf2;
+      --editor-bg: #ffffff;
+      --editor-fg: #080808;
+      --shell-bg: #ffffff;
+      --shell-fg: #080808;
+      --shell-prompt: #1d6f42;
+      --shell-stdout: #080808;
+      --shell-stderr: #cf222e;
+      --shell-restart: #1d6f42;
+      --syn-keyword: #0033b3;
+      --syn-builtin: #94558d;
+      --syn-string: #067d17;
+      --syn-comment: #8c8c8c;
+      --syn-def: #00627a;
+      --syn-number: #1750eb;
+      --syn-decorator: #9e880d;
+      --accent: #1d6f42;
+      --run-bg: #21a664;
+      --run-hover: #1b8c54;
+    }
+
+    /* PyCharm Darcula */
+    body[data-ide="pycharm"][data-theme="dark"] {
+      --win-bg: #1e1f22;
+      --titlebar-bg: #2b2d30;
+      --titlebar-border: #393b40;
+      --titlebar-text: #dfe1e5;
+      --menubar-bg: #2b2d30;
+      --menubar-border: #393b40;
+      --menu-hover: #2e436e;
+      --menu-hover-border: #3574f0;
+      --dropdown-bg: #2b2d30;
+      --dropdown-border: #45474d;
+      --dropdown-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+      --toolbar-bg: #2b2d30;
+      --toolbar-border: #393b40;
+      --sidebar-bg: #2b2d30;
+      --sidebar-border: #393b40;
+      --tab-bg: #2b2d30;
+      --tab-active-bg: #1e1f22;
+      --tab-border: #393b40;
+
+      --editor-bg: #1e1f22;
+      --editor-fg: #bcbec4;
+      --gutter-bg: #1e1f22;
+      --gutter-fg: #4b5059;
+      --gutter-border: #2b2d30;
+      --caret-color: #ced0d6;
+      --selection-bg: #214283;
+      --error-line-bg: rgba(247, 84, 100, 0.24);
+
+      --shell-bg: #1e1f22;
+      --shell-fg: #bcbec4;
+      --shell-prompt: #57965c;
+      --shell-stdout: #dfe1e5;
+      --shell-stderr: #f75464;
+      --shell-restart: #6aab73;
+      --shell-banner: #9da0a8;
+      --shell-meta: #7a7e85;
+
+      --syn-keyword: #cf8e6d;
+      --syn-builtin: #8888c6;
+      --syn-string: #6aab73;
+      --syn-comment: #7a7e85;
+      --syn-def: #56a8f5;
+      --syn-number: #2aacb8;
+      --syn-decorator: #b3ae60;
+
+      --statusbar-bg: #2b2d30;
+      --statusbar-border: #393b40;
+      --statusbar-fg: #9da0a8;
+      --divider-bg: #393b40;
+      --divider-hover: #3574f0;
+
+      --modal-bg: #2b2d30;
+      --modal-card: #1e1f22;
+      --modal-border: #43454a;
+      --modal-text: #dfe1e5;
+      --modal-muted: #9da0a8;
+      --btn-bg: #393b40;
+      --btn-border: #4e5157;
+      --btn-hover: #464950;
+      --accent: #3574f0;
+      --run-bg: #57965c;
+      --run-hover: #49824e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Tajawal', 'Cairo', Roboto, sans-serif;
+      background: var(--win-bg);
+      color: var(--titlebar-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       1. TOP TITLE BAR (Logo + Title + Credit + Switchers)
+       ============================================================ */
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 38px;
+      padding: 4px 10px;
+      background: var(--titlebar-bg);
+      border-bottom: 1px solid var(--titlebar-border);
+      user-select: none;
+      flex-shrink: 0;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .titlebar::-webkit-scrollbar { display: none; }
+
+    .titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .ide-logo { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .window-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--titlebar-text);
+      white-space: nowrap;
+    }
+
+    .dev-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.13);
+      border: 1px solid var(--titlebar-border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--titlebar-text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .dev-credit:hover {
+      background: rgba(225, 48, 108, 0.15);
+      border-color: #e1306c;
+    }
+    .ig-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      direction: ltr;
+      font-family: var(--code-font);
+      font-size: 10.5px;
+    }
+    .ig-icon { width: 13px; height: 13px; flex-shrink: 0; }
+
+    .titlebar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ide-switcher {
+      display: inline-flex;
+      background: rgba(128, 128, 128, 0.16);
+      border: 1px solid var(--btn-border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .ide-pill {
+      border: none;
+      background: transparent;
+      color: var(--titlebar-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .ide-pill.active { background: var(--accent); color: #ffffff; }
+
+    .top-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 27px;
+      padding: 0 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--modal-text);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .top-chip-btn:hover { background: var(--btn-hover); border-color: var(--accent); }
+
+    .engine-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.14);
+      color: var(--titlebar-text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .engine-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+    }
+    .engine-dot.running { background: #2563eb; animation: pulse 0.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* ============================================================
+       2. MENU BAR + GLOBAL FLOATING DROPDOWN PORTAL (100% Reliable!)
+       ============================================================ */
+    .menubar {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 32px;
+      padding: 0 6px;
+      background: var(--menubar-bg);
+      border-bottom: 1px solid var(--menubar-border);
+      user-select: none;
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .menubar::-webkit-scrollbar { display: none; }
+
+    .menu-trigger {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--titlebar-text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .menu-trigger:hover,
+    .menu-trigger.active {
+      background: var(--menu-hover);
+      border-color: var(--menu-hover-border);
+    }
+
+    /* Global Floating Portal attached directly to <body> */
+    .menu-portal {
+      display: none;
+      position: fixed;
+      min-width: 235px;
+      max-width: calc(100vw - 16px);
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+      background: var(--dropdown-bg);
+      border: 1px solid var(--dropdown-border);
+      box-shadow: var(--dropdown-shadow);
+      border-radius: 6px;
+      padding: 5px 0;
+      z-index: 9999;
+    }
+    .menu-portal.open { display: block; }
+
+    .menu-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--modal-text);
+      font-size: 13px;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-align: start;
+      font-family: inherit;
+      gap: 16px;
+    }
+    .menu-action:hover,
+    .menu-action:active {
+      background: var(--menu-hover);
+    }
+    .menu-shortcut {
+      font-size: 11px;
+      color: var(--modal-muted);
+      font-family: var(--code-font);
+      direction: ltr;
+    }
+    .menu-sep {
+      height: 1px;
+      background: var(--menubar-border);
+      margin: 4px 10px;
+    }
+
+    body.focus-fullscreen .menubar { display: none; }
+
+    /* ============================================================
+       3. QUICK ACTION TOOLBAR
+       ============================================================ */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--toolbar-bg);
+      border-bottom: 1px solid var(--toolbar-border);
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toolbar::-webkit-scrollbar { display: none; }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 31px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--modal-text);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+    .tb-btn:hover { background: var(--btn-hover); border-color: var(--accent); }
+
+    .tb-btn.run-primary {
+      background: var(--run-bg);
+      border-color: var(--run-hover);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0 15px;
+    }
+    .tb-btn.run-primary:hover { background: var(--run-hover); }
+
+    .tb-btn.active-mode {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .tb-sep { width: 1px; height: 20px; background: var(--toolbar-border); margin: 0 2px; }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--btn-border);
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--btn-bg);
+      height: 31px;
+    }
+    .zoom-btn {
+      border: none;
+      background: transparent;
+      color: var(--modal-text);
+      font-size: 14px;
+      font-weight: 700;
+      width: 28px;
+      height: 100%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-btn:hover { background: var(--btn-hover); }
+    .zoom-val {
+      border: none;
+      border-inline: 1px solid var(--toolbar-border);
+      background: transparent;
+      color: var(--modal-text);
+      font-size: 11px;
+      font-family: var(--code-font);
+      padding: 0 6px;
+      height: 100%;
+      cursor: pointer;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* ============================================================
+       4. MAIN BODY (PyCharm Sidebar + Split Editor/Shell Workspace)
+       ============================================================ */
+    .main-body {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .project-sidebar {
+      display: none;
+      width: 215px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-inline-end: 1px solid var(--sidebar-border);
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+    body[data-ide="pycharm"] .project-sidebar.visible { display: flex; }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--modal-muted);
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .sidebar-tree {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tree-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--modal-muted);
+      padding: 8px 6px 4px;
+    }
+
+    .tree-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: var(--modal-text);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: start;
+      font-family: inherit;
+    }
+    .tree-item:hover { background: var(--menu-hover); }
+    .tree-item.active { background: rgba(53, 116, 240, 0.2); font-weight: 700; }
+
+    .tree-py-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(55, 118, 171, 0.18);
+      color: #3776ab;
+      font-family: var(--code-font);
+      flex-shrink: 0;
+    }
+    body[data-theme="dark"] .tree-py-badge {
+      color: #ffd43b;
+      background: rgba(255, 212, 59, 0.16);
+    }
+
+    /* Workspace always LTR for Python code & console */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .workspace.layout-vertical { flex-direction: column; }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .pane-editor { flex: 1 1 54%; background: var(--editor-bg); }
+    .pane-shell { flex: 1 1 46%; background: var(--shell-bg); }
+
+    .workspace.mode-editor .pane-shell,
+    .workspace.mode-editor .splitter { display: none; }
+    .workspace.mode-editor .pane-editor { flex: 1 1 100%; }
+
+    .workspace.mode-shell .pane-editor,
+    .workspace.mode-shell .splitter { display: none; }
+    .workspace.mode-shell .pane-shell { flex: 1 1 100%; }
+
+    .splitter {
+      width: 5px;
+      background: var(--divider-bg);
+      cursor: col-resize;
+      flex-shrink: 0;
+    }
+    .splitter:hover, .splitter.dragging { background: var(--divider-hover); }
+    .workspace.layout-vertical .splitter { width: 100%; height: 6px; cursor: row-resize; }
+
+    /* Pane Headers & Tabs */
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 32px;
+      background: var(--tab-bg);
+      border-bottom: 1px solid var(--tab-border);
+      padding: 0 6px;
+      flex-shrink: 0;
+      gap: 6px;
+    }
+
+    .file-tabs {
+      display: flex;
+      align-items: flex-end;
+      height: 100%;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .file-tabs::-webkit-scrollbar { display: none; }
+
+    .file-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 27px;
+      padding: 0 11px;
+      font-size: 12px;
+      background: transparent;
+      color: var(--modal-muted);
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 5px 5px 0 0;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .file-tab.active {
+      background: var(--tab-active-bg);
+      color: var(--editor-fg);
+      border-color: var(--tab-border);
+      font-weight: 700;
+      position: relative;
+      top: 1px;
+    }
+    body[data-ide="pycharm"] .file-tab.active { border-top: 2px solid var(--accent); }
+
+    .file-tab-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+    .file-tab-close:hover { opacity: 1; background: rgba(220, 38, 38, 0.2); color: #ef4444; }
+
+    .tab-add-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: var(--modal-muted);
+      font-size: 17px;
+      cursor: pointer;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .tab-add-btn:hover { background: var(--menu-hover); color: var(--modal-text); }
+
+    .shell-header-title { font-size: 12px; font-weight: 700; color: var(--titlebar-text); }
+
+    .pane-mini-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--modal-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pane-mini-btn:hover { background: var(--menu-hover); color: var(--modal-text); }
+
+    /* Find & Replace Bar */
+    .find-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--toolbar-bg);
+      border-bottom: 1px solid var(--toolbar-border);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .find-bar.open { display: flex; }
+    .find-input {
+      height: 28px;
+      padding: 2px 8px;
+      font-size: 12px;
+      border: 1px solid var(--btn-border);
+      border-radius: 4px;
+      background: var(--editor-bg);
+      color: var(--editor-fg);
+      font-family: var(--code-font);
+      width: 145px;
+    }
+    .find-count { font-size: 11.5px; color: var(--modal-muted); min-width: 48px; }
+
+    /* ============================================================
+       EDITOR + EXACT INLINE ERROR LINE HIGHLIGHT
+       ============================================================ */
+    .editor-container {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: var(--editor-bg);
+      direction: ltr;
+    }
+
+    .line-numbers {
+      width: 48px;
+      padding: 10px 6px 10px 4px;
+      background: var(--gutter-bg);
+      color: var(--gutter-fg);
+      border-right: 1px solid var(--gutter-border);
+      font-family: var(--code-font);
+      font-size: var(--code-size);
+      line-height: var(--code-lh);
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .line-numbers.hidden { display: none; }
+    .ln-row {
+      height: var(--code-lh);
+      line-height: var(--code-lh);
+      padding-right: 4px;
+      border-radius: 3px;
+    }
+    .ln-row.has-error {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .code-stage {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .code-highlight,
+    .code-textarea {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 10px 12px;
+      margin: 0;
+      border: none;
+      outline: none;
+      font-family: var(--code-font);
+      font-size: var(--code-size);
+      line-height: var(--code-lh);
+      tab-size: 4;
+      -moz-tab-size: 4;
+      white-space: pre;
+      word-wrap: normal;
+      overflow: auto;
+      letter-spacing: 0;
+      direction: ltr;
+    }
+
+    .code-highlight {
+      pointer-events: none;
+      color: var(--editor-fg);
+      z-index: 1;
+    }
+
+    .code-textarea {
+      background: transparent;
+      color: transparent;
+      caret-color: var(--caret-color);
+      resize: none;
+      z-index: 2;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .code-textarea::selection {
+      background: var(--selection-bg);
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tok-kw { color: var(--syn-keyword); font-weight: 600; }
+    .tok-bi { color: var(--syn-builtin); }
+    .tok-str { color: var(--syn-string); }
+    .tok-com { color: var(--syn-comment); font-style: italic; }
+    .tok-def { color: var(--syn-def); font-weight: 600; }
+    .tok-num { color: var(--syn-number); }
+    .tok-dec { color: var(--syn-decorator); }
+
+    .err-line-highlight {
+      display: inline-block;
+      min-width: 100%;
+      background: var(--error-line-bg);
+      box-shadow: inset 3px 0 0 var(--error-line-border);
+      border-radius: 2px;
+    }
+
+    /* Error Diagnostic Panel */
+    .error-diagnostic {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 9px 12px;
+      background: rgba(220, 38, 38, 0.12);
+      border-top: 2px solid #dc2626;
+      color: var(--modal-text);
+      font-size: 12.5px;
+      flex-shrink: 0;
+      direction: rtl;
+    }
+    html[dir="ltr"] .error-diagnostic { direction: ltr; }
+    .error-diagnostic.show { display: flex; }
+
+    .err-diag-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .err-diag-title {
+      color: var(--shell-stderr);
+      font-weight: 700;
+      font-family: var(--code-font);
+      direction: ltr;
+    }
+    .err-diag-hint { color: var(--modal-text); line-height: 1.55; }
+    .err-diag-actions { display: flex; align-items: center; gap: 6px; }
+
+    /* ============================================================
+       PYTHON SHELL / CONSOLE
+       ============================================================ */
+    .shell-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px 12px;
+      background: var(--shell-bg);
+      color: var(--shell-fg);
+      font-family: var(--code-font);
+      font-size: var(--code-size);
+      line-height: var(--code-lh);
+      cursor: text;
+      direction: ltr;
+    }
+
+    .shell-line { white-space: pre-wrap; word-break: break-word; margin: 0; }
+    .shell-banner { color: var(--shell-banner); }
+    .shell-restart { color: var(--shell-restart); margin: 4px 0; font-weight: 600; }
+    .shell-stdout { color: var(--shell-stdout); }
+    .shell-stderr { color: var(--shell-stderr); }
+    .shell-meta { color: var(--shell-meta); font-style: italic; margin-top: 4px; }
+    .shell-prompt-symbol { color: var(--shell-prompt); user-select: none; font-weight: 700; }
+    .shell-user-code { color: var(--shell-fg); }
+
+    .shell-input-row { display: flex; align-items: flex-start; width: 100%; margin-top: 2px; }
+    .shell-input-prefix { color: var(--shell-prompt); font-weight: 700; user-select: none; white-space: pre; flex-shrink: 0; }
+    .shell-input-prefix.stdin-prompt { color: var(--shell-stdout); font-weight: 500; }
+    .shell-input-field {
+      flex: 1;
+      min-width: 80px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--shell-fg);
+      font-family: var(--code-font);
+      font-size: var(--code-size);
+      line-height: var(--code-lh);
+      caret-color: var(--caret-color);
+    }
+    .shell-input-field.stdin-active {
+      background: rgba(55, 118, 171, 0.14);
+      border-bottom: 2px solid var(--accent);
+      padding: 0 5px;
+    }
+
+    /* ============================================================
+       5. STATUS BAR & MODALS & TOAST
+       ============================================================ */
+    .statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 25px;
+      padding: 0 10px;
+      background: var(--statusbar-bg);
+      border-top: 1px solid var(--statusbar-border);
+      color: var(--statusbar-fg);
+      font-size: 11.5px;
+      user-select: none;
+      flex-shrink: 0;
+      gap: 10px;
+    }
+    .status-left, .status-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    #statusMessage { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-lncol { font-family: var(--code-font); direction: ltr; white-space: nowrap; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: var(--modal-bg);
+      border: 1px solid var(--modal-border);
+      border-radius: 8px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+      overflow: hidden;
+      color: var(--modal-text);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: var(--titlebar-bg);
+      border-bottom: 1px solid var(--modal-border);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--modal-text);
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+    .modal-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 70vh;
+      overflow-y: auto;
+      font-size: 13px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--modal-border);
+      background: var(--toolbar-bg);
+    }
+    .form-row { display: flex; flex-direction: column; gap: 5px; }
+    .form-row label { font-size: 12px; font-weight: 600; color: var(--modal-muted); }
+    .form-select, .form-input {
+      height: 34px;
+      padding: 4px 10px;
+      border: 1px solid var(--btn-border);
+      border-radius: 5px;
+      background: var(--modal-card);
+      color: var(--modal-text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .saved-file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--modal-card);
+      border: 1px solid var(--modal-border);
+      border-radius: 5px;
+      gap: 6px;
+    }
+    .saved-file-name { font-family: var(--code-font); font-size: 12.5px; font-weight: 600; cursor: pointer; flex: 1; direction: ltr; }
+    .shortcut-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .shortcut-table td { padding: 5px 6px; border-bottom: 1px solid var(--menubar-border); }
+    .shortcut-table td:last-child { text-align: end; font-family: var(--code-font); color: var(--accent); font-weight: 600; direction: ltr; }
+
+    .toast {
+      position: fixed;
+      bottom: 34px;
+      inset-inline-end: 16px;
+      background: #1f2937;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 11000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .workspace.mode-split { flex-direction: column; }
+      .workspace.mode-split .splitter { width: 100%; height: 6px; cursor: row-resize; }
+      .project-sidebar {
+        position: fixed;
+        top: 106px;
+        bottom: 25px;
+        inset-inline-start: 0;
+        z-index: 500;
+        width: 240px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.35);
+      }
+      .hide-mobile { display: none !important; }
+    }
+    @media (max-width: 540px) {
+      .window-title { display: none; }
+    }
+  </style>
+  <meta name="theme-color" content="#3776ab" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body data-ide="idle" data-theme="light">
+  <div class="app-shell">
+    <!-- 1. TOP BAR -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <!-- Python IDLE Logo -->
+        <svg class="ide-logo" id="logoIdle" viewBox="0 0 110 110" aria-hidden="true">
+          <defs>
+            <linearGradient id="pyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#387eb8"/><stop offset="100%" stop-color="#366994"/>
+            </linearGradient>
+            <linearGradient id="pyYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe052"/><stop offset="100%" stop-color="#ffc331"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#pyBlue)" d="M54.9 6C30.4 6 31.9 16.6 31.9 16.6l.03 11h23.4v3.3H22.6S6 29 6 54.4c0 25.4 14.5 24.5 14.5 24.5h8.6V67.1s-.46-14.5 14.3-14.5h24.6s13.8.22 13.8-13.3V19.6S83.9 6 54.9 6zM41.3 14.4a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8z"/>
+          <path fill="url(#pyYellow)" d="M55.1 104c24.5 0 23-10.6 23-10.6l-.03-11H54.7v-3.3h32.7S104 81 104 55.6c0-25.4-14.5-24.5-14.5-24.5h-8.6v11.8s.46 14.5-14.3 14.5H42s-13.8-.22-13.8 13.3v19.7S26.1 104 55.1 104zm13.6-8.4a4.4 4.4 0 1 1 0-8.8 4.4 4.4 0 0 1 0 8.8z"/>
+        </svg>
+        <!-- PyCharm Logo -->
+        <svg class="ide-logo" id="logoPycharm" viewBox="0 0 64 64" style="display:none;" aria-hidden="true">
+          <defs>
+            <linearGradient id="pcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#21d789"/><stop offset="100%" stop-color="#fcf84a"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="10" fill="url(#pcGrad)"/>
+          <rect x="10" y="10" width="44" height="44" rx="4" fill="#1e1f22"/>
+          <text x="16" y="34" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="18">PC</text>
+          <rect x="16" y="42" width="16" height="3.5" fill="#ffffff"/>
+        </svg>
+        <span class="window-title" id="windowTitle">main.py - Python 3.12 (IDLE)</span>
+
+        <!-- Developer Credit Badge -->
+        <a class="dev-credit" href="https://instagram.com/4crs" target="_blank" rel="noopener noreferrer" title="حسن الموسوي — Instagram @4crs">
+          <span>© حسن الموسوي</span>
+          <span class="ig-handle">
+            <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#feda75"/>
+                  <stop offset="30%" stop-color="#fa7e1e"/>
+                  <stop offset="60%" stop-color="#d62976"/>
+                  <stop offset="100%" stop-color="#4f5bd5"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad)"/>
+              <circle cx="12" cy="12" r="4.3" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="17.4" cy="6.6" r="1.25" fill="#ffffff"/>
+            </svg>
+            <span>@4crs</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="titlebar-right">
+        <div class="ide-switcher" role="group" aria-label="IDE Mode">
+          <button class="ide-pill active" id="btnIdeIdle" type="button">IDLE</button>
+          <button class="ide-pill" id="btnIdePycharm" type="button">PyCharm</button>
+        </div>
+        <button class="top-chip-btn" id="btnLangToggle" type="button">EN</button>
+        <button class="top-chip-btn" id="btnThemeToggle" type="button">🌙 ليلي</button>
+        <button class="top-chip-btn" id="btnFullscreen" type="button" title="Fullscreen / ملء الشاشة" aria-label="Fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+            <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </button>
+        <div class="engine-badge hide-mobile">
+          <span class="engine-dot" id="engineDot"></span>
+          <span id="engineStatusText">بايثون 3 جاهز</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. MENU BAR (Powered by Global Portal — NEVER clipped or blocked!) -->
+    <nav class="menubar" id="menubar" aria-label="Main Menu">
+      <button class="menu-trigger" type="button" data-menu-id="file" data-i18n="menu_file">ملف</button>
+      <button class="menu-trigger" type="button" data-menu-id="edit" data-i18n="menu_edit">تحرير</button>
+      <button class="menu-trigger" type="button" data-menu-id="format" data-i18n="menu_format">تنسيق</button>
+      <button class="menu-trigger" type="button" data-menu-id="run" data-i18n="menu_run">تشغيل</button>
+      <button class="menu-trigger" type="button" data-menu-id="shell" data-i18n="menu_shell">الشل</button>
+      <button class="menu-trigger" type="button" data-menu-id="options" data-i18n="menu_options">خيارات</button>
+      <button class="menu-trigger" type="button" data-menu-id="examples" data-i18n="menu_examples">أمثلة تدريبية</button>
+      <button class="menu-trigger" type="button" data-menu-id="help" data-i18n="menu_help">مساعدة</button>
+    </nav>
+
+    <!-- 3. QUICK ACTION TOOLBAR -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="tb-btn" id="btnToggleSidebar" type="button" style="display:none;" title="Project Files">📁</button>
+        <button class="tb-btn run-primary" id="btnRunModule" type="button">
+          <span>▶</span>
+          <span data-i18n="btn_run">تشغيل Run</span>
+        </button>
+        <button class="tb-btn" id="btnCheckSyntax" type="button" data-i18n="btn_check">✓ فحص</button>
+        <div class="tb-sep"></div>
+        <button class="tb-btn" id="btnNewFile" type="button" data-i18n="btn_new">+ جديد</button>
+        <button class="tb-btn" id="btnSaveFile" type="button" data-i18n="btn_save">حفظ</button>
+        <button class="tb-btn" id="btnDownloadPy" type="button" data-i18n="btn_download_py">⬇ تنزيل .py</button>
+        <button class="tb-btn" id="btnRestartShell" type="button" data-i18n="btn_restart">↻ إعادة</button>
+        <button class="tb-btn" id="btnClearShell" type="button" data-i18n="btn_clear">مسح</button>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="zoom-group" title="Zoom / تكبير وتصغير">
+          <button class="zoom-btn" id="btnZoomOut" type="button" aria-label="Zoom Out">−</button>
+          <button class="zoom-val" id="btnZoomReset" type="button">100%</button>
+          <button class="zoom-btn" id="btnZoomIn" type="button" aria-label="Zoom In">+</button>
+        </div>
+        <button class="tb-btn active-mode" id="btnModeSplit" type="button" data-i18n="mode_split">مقسم</button>
+        <button class="tb-btn" id="btnModeEditor" type="button" data-i18n="mode_editor">المحرر</button>
+        <button class="tb-btn" id="btnModeShell" type="button" data-i18n="mode_shell">النتائج</button>
+      </div>
+    </div>
+
+    <!-- 4. MAIN BODY -->
+    <div class="main-body">
+      <aside class="project-sidebar visible" id="projectSidebar">
+        <div class="sidebar-header">
+          <span data-i18n="sidebar_project">ملفات المشروع</span>
+          <button class="pane-mini-btn" id="btnSidebarNew" type="button" title="New File">+</button>
+        </div>
+        <div class="sidebar-tree" id="sidebarTree"></div>
+      </aside>
+
+      <div class="workspace mode-split" id="workspace">
+        <!-- EDITOR PANE -->
+        <section class="pane pane-editor" id="editorPane">
+          <div class="pane-header">
+            <div class="file-tabs" id="fileTabs"></div>
+            <button class="tab-add-btn" id="btnAddTab" type="button" title="New File">+</button>
+          </div>
+
+          <div class="find-bar" id="findBar">
+            <input type="text" class="find-input" id="findInput" placeholder="Find..." />
+            <input type="text" class="find-input" id="replaceInput" placeholder="Replace..." />
+            <button class="tb-btn" id="btnFindNext" type="button" data-i18n="btn_find_next">بحث</button>
+            <button class="tb-btn" id="btnReplaceOne" type="button" data-i18n="btn_replace">استبدال</button>
+            <button class="tb-btn" id="btnReplaceAll" type="button" data-i18n="btn_all">الكل</button>
+            <span class="find-count" id="findCount"></span>
+            <button class="pane-mini-btn" id="btnCloseFind" type="button">✕</button>
+          </div>
+
+          <div class="editor-container">
+            <div class="line-numbers" id="lineNumbers"></div>
+            <div class="code-stage">
+              <pre class="code-highlight" id="codeHighlight" aria-hidden="true"></pre>
+              <textarea
+                class="code-textarea"
+                id="codeInput"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+                aria-label="Python Code Editor"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Exact Error Diagnostic Panel -->
+          <div class="error-diagnostic" id="errorDiag">
+            <div class="err-diag-top">
+              <span class="err-diag-title" id="errDiagTitle"></span>
+              <div class="err-diag-actions">
+                <button class="tb-btn" id="btnJumpToError" type="button" data-i18n="btn_goto_err">الانتقال لسطر الخطأ</button>
+                <button class="pane-mini-btn" id="btnCloseErrDiag" type="button">✕</button>
+              </div>
+            </div>
+            <div class="err-diag-hint" id="errDiagHint"></div>
+          </div>
+        </section>
+
+        <div class="splitter" id="splitter" title="Drag to resize"></div>
+
+        <!-- SHELL / RUN CONSOLE PANE -->
+        <section class="pane pane-shell" id="shellPane">
+          <div class="pane-header">
+            <div class="shell-header-title">
+              <span id="shellPaneTitle">شل بايثون — IDLE Shell 3.12</span>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="pane-mini-btn" id="btnBackToCode" type="button" style="display:none;" data-i18n="btn_back_code">→ الكود</button>
+              <button class="pane-mini-btn" id="btnShellRestartMini" type="button" data-i18n="btn_restart_short">إعادة</button>
+              <button class="pane-mini-btn" id="btnShellClearMini" type="button" data-i18n="btn_clear_short">مسح</button>
+            </div>
+          </div>
+
+          <div class="shell-body" id="shellBody" tabindex="0">
+            <div id="shellOutput"></div>
+            <div class="shell-input-row" id="shellInputRow">
+              <span class="shell-input-prefix" id="shellPromptPrefix">&gt;&gt;&gt; </span>
+              <input
+                type="text"
+                class="shell-input-field"
+                id="shellInput"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+                aria-label="Python Shell Input"
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 5. STATUS BAR -->
+    <footer class="statusbar">
+      <div class="status-left">
+        <span id="statusMessage">جاهز — اضغط تشغيل (Run) أو F5</span>
+      </div>
+      <div class="status-right">
+        <span class="hide-mobile" id="statusIdeLabel">IDLE Classic</span>
+        <span class="status-lncol" id="statusLnCol">Ln: 1   Col: 0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- GLOBAL FLOATING MENU PORTAL (Direct child of body so nothing ever clips or blocks it!) -->
+  <div class="menu-portal" id="menuPortal" role="menu"></div>
+
+  <!-- Hidden file input -->
+  <input type="file" id="diskFileInput" accept=".py,.txt" style="display:none" />
+
+  <!-- MODAL: Settings -->
+  <div class="modal-backdrop" id="modalConfig">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span data-i18n="modal_settings">إعدادات البرنامج</span>
+        <button class="modal-close" data-close-modal="modalConfig" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="cfgIde" data-i18n="lbl_ide_style">واجهة البرنامج</label>
+          <select class="form-select" id="cfgIde">
+            <option value="idle">Python IDLE (Classic)</option>
+            <option value="pycharm">PyCharm (JetBrains Style)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="cfgTheme" data-i18n="lbl_theme">المظهر</label>
+          <select class="form-select" id="cfgTheme">
+            <option value="light">Light Mode / الوضع النهاري</option>
+            <option value="dark">Dark Mode / الوضع الليلي</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="cfgLang" data-i18n="lbl_lang">اللغة / Language</label>
+          <select class="form-select" id="cfgLang">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="cfgFontSize"><span data-i18n="lbl_font_size">حجم الخط</span>: <span id="cfgFontSizeVal">14px</span></label>
+          <input type="range" id="cfgFontSize" min="11" max="22" value="14" />
+        </div>
+        <div class="form-row">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="cfgLineNumbers" checked />
+            <span data-i18n="lbl_show_lines">إظهار أرقام الأسطر</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="tb-btn run-primary" data-close-modal="modalConfig" type="button" data-i18n="btn_done">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Save As -->
+  <div class="modal-backdrop" id="modalSaveAs">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span data-i18n="cmd_save_as">حفظ باسم</span>
+        <button class="modal-close" data-close-modal="modalSaveAs" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="saveAsInput" data-i18n="lbl_filename">اسم الملف (.py)</label>
+          <input type="text" class="form-input" id="saveAsInput" placeholder="script.py" dir="ltr" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="tb-btn" data-close-modal="modalSaveAs" type="button" data-i18n="btn_cancel">إلغاء</button>
+        <button class="tb-btn run-primary" id="btnConfirmSaveAs" type="button" data-i18n="btn_save">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Saved Files -->
+  <div class="modal-backdrop" id="modalSavedFiles">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span data-i18n="cmd_saved">الملفات المحفوظة</span>
+        <button class="modal-close" data-close-modal="modalSavedFiles" type="button">&times;</button>
+      </div>
+      <div class="modal-body" id="savedFilesList"></div>
+      <div class="modal-footer">
+        <button class="tb-btn" data-close-modal="modalSavedFiles" type="button" data-i18n="btn_close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Go to Line -->
+  <div class="modal-backdrop" id="modalGotoLine">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span data-i18n="cmd_goto">الانتقال إلى سطر</span>
+        <button class="modal-close" data-close-modal="modalGotoLine" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="gotoLineInput" data-i18n="lbl_line_num">رقم السطر</label>
+          <input type="number" class="form-input" id="gotoLineInput" min="1" value="1" dir="ltr" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="tb-btn" data-close-modal="modalGotoLine" type="button" data-i18n="btn_cancel">إلغاء</button>
+        <button class="tb-btn run-primary" id="btnConfirmGoto" type="button" data-i18n="btn_go">انتقال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: About & Shortcuts -->
+  <div class="modal-backdrop" id="modalAbout">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span data-i18n="cmd_about">حول البرنامج والاختصارات</span>
+        <button class="modal-close" data-close-modal="modalAbout" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="aboutDesc" style="color:var(--modal-muted); line-height:1.6;"></p>
+        <table class="shortcut-table">
+          <tr><td data-i18n="cmd_run_module">تشغيل الكود</td><td>F5</td></tr>
+          <tr><td data-i18n="cmd_run_sel">تشغيل الجزء المحدد</td><td>Shift+F5</td></tr>
+          <tr><td data-i18n="cmd_check">فحص الأخطاء</td><td>Alt+X</td></tr>
+          <tr><td data-i18n="cmd_restart">إعادة تشغيل الشل</td><td>Ctrl+F6</td></tr>
+          <tr><td data-i18n="cmd_save">حفظ الملف</td><td>Ctrl+S</td></tr>
+          <tr><td data-i18n="cmd_undo">تراجع / إعادة</td><td>Ctrl+Z / Ctrl+Y</td></tr>
+          <tr><td data-i18n="cmd_indent">مسافة بادئة</td><td>Ctrl+] / Ctrl+[</td></tr>
+          <tr><td data-i18n="sh_history">سجل أوامر الشل</td><td>↑ / ↓</td></tr>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="tb-btn run-primary" data-close-modal="modalAbout" type="button" data-i18n="btn_done">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Pure-JS Python 3 Engine (Skulpt) — built-in engine guarantees instant execution even offline -->
+  <script src="./skulpt.min.js" defer></script>
+  <script src="./skulpt-stdlib.js" defer></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. BILINGUAL DICTIONARY (AR / EN)
+         ============================================================ */
+      const I18N = {
+        en: {
+          menu_file: 'File', menu_edit: 'Edit', menu_format: 'Format', menu_run: 'Run',
+          menu_shell: 'Shell', menu_options: 'Options', menu_examples: 'Examples', menu_help: 'Help',
+          cmd_new: 'New File', cmd_open: 'Open .py File...', cmd_saved: 'Saved Files...',
+          cmd_save: 'Save', cmd_save_as: 'Save As...', cmd_download: 'Download .py', cmd_close: 'Close Tab',
+          cmd_undo: 'Undo', cmd_redo: 'Redo', cmd_cut: 'Cut', cmd_copy: 'Copy', cmd_paste: 'Paste',
+          cmd_select_all: 'Select All', cmd_find: 'Find & Replace...', cmd_goto: 'Go to Line',
+          cmd_indent: 'Indent Region', cmd_dedent: 'Dedent Region',
+          cmd_comment: 'Comment Out', cmd_uncomment: 'Uncomment',
+          cmd_run_module: 'Run Module', cmd_run_sel: 'Run Selection', cmd_check: 'Check Syntax',
+          cmd_shell: 'Focus Python Shell', cmd_restart: 'Restart Shell', cmd_interrupt: 'Interrupt Execution',
+          cmd_vars: 'Show Variables', cmd_clear: 'Clear Output',
+          cmd_config: 'Settings / Configure...', cmd_about: 'About & Shortcuts',
+          ex_1: '1. Basics & Variables', ex_2: '2. Interactive input()', ex_3: '3. Multiplication Table',
+          ex_4: '4. Functions & Calculator', ex_5: '5. Caesar Cipher', ex_6: '6. Error Detection Demo',
+          btn_run: 'Run (F5)', btn_check: '✓ Check', btn_new: '+ New', btn_save: 'Save',
+          btn_download_py: '⬇ .py', btn_restart: '↻ Restart', btn_clear: 'Clear',
+          btn_restart_short: 'Restart', btn_clear_short: 'Clear',
+          mode_split: 'Split', mode_editor: 'Editor', mode_shell: 'Shell',
+          btn_find_next: 'Find', btn_replace: 'Replace', btn_all: 'All',
+          btn_goto_err: 'Go to Error Line', btn_back_code: '← Code',
+          sidebar_project: 'Project Files', sidebar_open: 'Open Files', sidebar_examples: 'Training Examples',
+          modal_settings: 'Settings / Configure IDE', lbl_ide_style: 'IDE Interface',
+          lbl_theme: 'Color Mode', lbl_lang: 'Language / اللغة', lbl_font_size: 'Font Size',
+          lbl_show_lines: 'Show Line Numbers', lbl_filename: 'File Name (.py)', lbl_line_num: 'Line Number',
+          btn_done: 'Done', btn_cancel: 'Cancel', btn_close: 'Close', btn_go: 'Go',
+          sh_history: 'Shell History',
+          show_lines_menu: 'Show Line Numbers', split_tb: 'Top / Bottom Split', split_lr: 'Side-by-Side Split',
+          ready_msg: 'Ready — Press Run or F5 to execute',
+          running_msg: 'Running...', finished_msg: 'Execution finished — Ready',
+          syntax_ok: '✓ No syntax errors found!', saved_msg: 'Saved', copied_msg: 'Copied',
+          no_saved_files: 'No saved files yet. Click Save to store your Python scripts.',
+          lang_btn: 'عربي', theme_dark: '🌙 Dark', theme_light: '☀️ Light',
+          engine_ready: 'Python 3 Ready',
+          about_desc: 'Complete Python 3 IDE supporting both Python IDLE and PyCharm interfaces, instant Run, exact error line diagnosis, Arabic/English UI, Dark Mode, and real .py file export. — Hassan Al-Mousawi (@4crs)'
+        },
+        ar: {
+          menu_file: 'ملف', menu_edit: 'تحرير', menu_format: 'تنسيق', menu_run: 'تشغيل',
+          menu_shell: 'الشل', menu_options: 'خيارات', menu_examples: 'أمثلة تدريبية', menu_help: 'مساعدة',
+          cmd_new: 'ملف جديد', cmd_open: 'فتح ملف (.py)...', cmd_saved: 'الملفات المحفوظة...',
+          cmd_save: 'حفظ', cmd_save_as: 'حفظ باسم...', cmd_download: 'تنزيل ملف .py', cmd_close: 'إغلاق التبويب',
+          cmd_undo: 'تراجع', cmd_redo: 'إعادة', cmd_cut: 'قص', cmd_copy: 'نسخ', cmd_paste: 'لصق',
+          cmd_select_all: 'تحديد الكل', cmd_find: 'بحث واستبدال...', cmd_goto: 'الانتقال إلى سطر',
+          cmd_indent: 'زيادة المسافة البادئة', cmd_dedent: 'تقليل المسافة البادئة',
+          cmd_comment: 'تعليق الأسطر', cmd_uncomment: 'إلغاء التعليق',
+          cmd_run_module: 'تشغيل الكود (Run)', cmd_run_sel: 'تشغيل الجزء المحدد', cmd_check: 'فحص الأخطاء',
+          cmd_shell: 'الانتقال إلى الشل', cmd_restart: 'إعادة تشغيل الشل', cmd_interrupt: 'إيقاف التنفيذ',
+          cmd_vars: 'عرض المتغيرات', cmd_clear: 'مسح المخرجات',
+          cmd_config: 'إعدادات البرنامج...', cmd_about: 'حول البرنامج والاختصارات',
+          ex_1: '1. الأساسيات والمتغيرات', ex_2: '2. الإدخال التفاعلي input()', ex_3: '3. جدول الضرب والحلقات',
+          ex_4: '4. الدوال وآلة حاسبة', ex_5: '5. تشفير قيصر (أمن سيبراني)', ex_6: '6. تجربة اكتشاف الأخطاء',
+          btn_run: 'تشغيل Run', btn_check: '✓ فحص', btn_new: '+ جديد', btn_save: 'حفظ',
+          btn_download_py: '⬇ تنزيل .py', btn_restart: '↻ إعادة', btn_clear: 'مسح',
+          btn_restart_short: 'إعادة', btn_clear_short: 'مسح',
+          mode_split: 'مقسم', mode_editor: 'المحرر', mode_shell: 'النتائج',
+          btn_find_next: 'بحث', btn_replace: 'استبدال', btn_all: 'الكل',
+          btn_goto_err: 'الانتقال لسطر الخطأ', btn_back_code: '→ الكود',
+          sidebar_project: 'ملفات المشروع', sidebar_open: 'الملفات المفتوحة', sidebar_examples: 'أمثلة للتدريب',
+          modal_settings: 'إعدادات البرنامج', lbl_ide_style: 'واجهة البرنامج',
+          lbl_theme: 'المظهر (نهاري / ليلي)', lbl_lang: 'اللغة / Language', lbl_font_size: 'حجم الخط',
+          lbl_show_lines: 'إظهار أرقام الأسطر', lbl_filename: 'اسم الملف (.py)', lbl_line_num: 'رقم السطر',
+          btn_done: 'تم', btn_cancel: 'إلغاء', btn_close: 'إغلاق', btn_go: 'انتقال',
+          sh_history: 'سجل أوامر الشل',
+          show_lines_menu: 'إظهار أرقام الأسطر', split_tb: 'تقسيم أفقي (أعلى/أسفل)', split_lr: 'تقسيم عمودي (يمين/يسار)',
+          ready_msg: 'جاهز — اضغط تشغيل (Run) أو F5 لتنفيذ الكود',
+          running_msg: 'جاري التشغيل...', finished_msg: 'انتهى التنفيذ بنجاح — جاهز',
+          syntax_ok: '✓ الكود سليم ولا توجد أخطاء نحوية!', saved_msg: 'تم الحفظ', copied_msg: 'تم النسخ',
+          no_saved_files: 'لا توجد ملفات محفوظة بعد. اضغط حفظ لتخزين أكوادك.',
+          lang_btn: 'EN', theme_dark: '🌙 ليلي', theme_light: '☀️ نهاري',
+          engine_ready: 'بايثون 3 جاهز',
+          about_desc: 'بيئة تطوير بايثون متكاملة تدعم واجهة Python IDLE وواجهة PyCharm مع تشغيل فوري، تشخيص دقيق لسطر الخطأ، دعم العربية والإنجليزية، الوضع الليلي، وتنزيل ملفات .py لتشغيلها بأي برنامج آخر. — حسن الموسوي (@4crs)'
+        }
+      };
+
+      const EXAMPLES = {
+        'ex-hello': {
+          name: 'main.py',
+          code: `# Welcome to Python 3 — IDLE & PyCharm!
+# Press F5 or click "Run" to execute immediately.
+
+name = "Hassan"
+print("Hello,", name)
+
+for i in range(1, 6):
+    print(f"Step {i}: {i} squared = {i ** 2}")
+`
+        },
+        'ex-input': {
+          name: 'user_input.py',
+          code: `# Interactive input() example
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+
+print("Welcome,", name)
+print(f"Next year you will be {age + 1} years old!")
+if age >= 18:
+    print("Status: University / Adult")
+else:
+    print("Status: Student")
+`
+        },
+        'ex-loops': {
+          name: 'multiplication_table.py',
+          code: `# Multiplication Table using for loop
+num = int(input("Enter a number (e.g. 5): "))
+
+print(f"--- Multiplication Table for {num} ---")
+for i in range(1, 11):
+    print(f"{num} x {i} = {num * i}")
+`
+        },
+        'ex-calc': {
+          name: 'calculator.py',
+          code: `# Simple Python Calculator with Functions
+def calculate(a, op, b):
+    if op == '+':
+        return a + b
+    elif op == '-':
+        return a - b
+    elif op == '*':
+        return a * b
+    elif op == '/':
+        if b == 0:
+            return "Error: Division by zero!"
+        return a / b
+    return "Unknown operator"
+
+x = float(input("First number: "))
+op = input("Operator (+, -, *, /): ").strip()
+y = float(input("Second number: "))
+
+print("Result =", calculate(x, op, y))
+`
+        },
+        'ex-cipher': {
+          name: 'caesar_cipher.py',
+          code: `# Caesar Cipher — Cybersecurity Practice
+def caesar_encrypt(text, shift):
+    result = ""
+    for ch in text:
+        if ch.isalpha():
+            base = ord('A') if ch.isupper() else ord('a')
+            result += chr((ord(ch) - base + shift) % 26 + base)
+        else:
+            result += ch
+    return result
+
+msg = input("Enter message: ")
+key = int(input("Enter shift key (1-25): "))
+
+enc = caesar_encrypt(msg, key)
+dec = caesar_encrypt(enc, -key)
+print("Encrypted:", enc)
+print("Decrypted:", dec)
+`
+        },
+        'ex-error': {
+          name: 'error_demo.py',
+          code: `# Click Run to see exact error line highlighting!
+x = 10
+y = 0
+
+if x > 5
+    print("Missing colon on line 5!")
+
+print(x / y)
+`
+        }
+      };
+
+      /* ============================================================
+         2. STATE & DOM
+         ============================================================ */
+      const STORAGE_FILES_KEY = 'pyide_files_v3';
+      const STORAGE_SETTINGS_KEY = 'pyide_settings_v3';
+
+      let isRunning = false;
+      let pendingInputResolve = null;
+      let pendingInputReject = null;
+      let currentErrorLine = null;
+      let internalClipboard = '';
+      let openMenuId = null;
+
+      let settings = {
+        ide: 'idle',
+        theme: 'light',
+        lang: 'ar',
+        fontSize: 14,
+        zoomPct: 100,
+        showLineNumbers: true,
+        viewMode: 'split',
+        verticalSplit: false,
+        sidebarOpen: true
+      };
+
+      let tabs = [{
+        id: 'tab_1',
+        name: 'untitled.py',
+        code: '',
+        modified: false,
+        undoStack: [''],
+        redoStack: []
+      }];
+      let activeTabId = 'tab_1';
+      let nextTabCounter = 2;
+
+      let shellHistory = [];
+      let shellHistoryIdx = -1;
+      let shellMultilineBuf = [];
+      let shellEnv = {};
+
+      const windowTitle = document.getElementById('windowTitle');
+      const logoIdle = document.getElementById('logoIdle');
+      const logoPycharm = document.getElementById('logoPycharm');
+      const btnIdeIdle = document.getElementById('btnIdeIdle');
+      const btnIdePycharm = document.getElementById('btnIdePycharm');
+      const btnLangToggle = document.getElementById('btnLangToggle');
+      const btnThemeToggle = document.getElementById('btnThemeToggle');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnToggleSidebar = document.getElementById('btnToggleSidebar');
+      const projectSidebar = document.getElementById('projectSidebar');
+      const sidebarTree = document.getElementById('sidebarTree');
+      const engineDot = document.getElementById('engineDot');
+      const engineStatusText = document.getElementById('engineStatusText');
+      const menuPortal = document.getElementById('menuPortal');
+
+      const workspace = document.getElementById('workspace');
+      const editorPane = document.getElementById('editorPane');
+      const shellPane = document.getElementById('shellPane');
+      const splitter = document.getElementById('splitter');
+
+      const fileTabsEl = document.getElementById('fileTabs');
+      const lineNumbersEl = document.getElementById('lineNumbers');
+      const codeHighlightEl = document.getElementById('codeHighlight');
+      const codeInputEl = document.getElementById('codeInput');
+
+      const errorDiag = document.getElementById('errorDiag');
+      const errDiagTitle = document.getElementById('errDiagTitle');
+      const errDiagHint = document.getElementById('errDiagHint');
+
+      const shellPaneTitle = document.getElementById('shellPaneTitle');
+      const shellBody = document.getElementById('shellBody');
+      const shellOutput = document.getElementById('shellOutput');
+      const shellInputRow = document.getElementById('shellInputRow');
+      const shellPromptPrefix = document.getElementById('shellPromptPrefix');
+      const shellInput = document.getElementById('shellInput');
+      const btnBackToCode = document.getElementById('btnBackToCode');
+
+      const statusMessage = document.getElementById('statusMessage');
+      const statusIdeLabel = document.getElementById('statusIdeLabel');
+      const statusLnCol = document.getElementById('statusLnCol');
+
+      const findBar = document.getElementById('findBar');
+      const findInput = document.getElementById('findInput');
+      const replaceInput = document.getElementById('replaceInput');
+      const findCount = document.getElementById('findCount');
+
+      const btnRunModule = document.getElementById('btnRunModule');
+      const btnModeSplit = document.getElementById('btnModeSplit');
+      const btnModeEditor = document.getElementById('btnModeEditor');
+      const btnModeShell = document.getElementById('btnModeShell');
+
+      function t(key) {
+        return (I18N[settings.lang] && I18N[settings.lang][key]) || I18N.en[key] || key;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function loadSavedFilesMap() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_FILES_KEY) || '{}'); }
+        catch (e) { return {}; }
+      }
+      function saveFilesMap(map) {
+        try { localStorage.setItem(STORAGE_FILES_KEY, JSON.stringify(map)); } catch (e) {}
+      }
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+          if (raw) Object.assign(settings, JSON.parse(raw));
+        } catch (e) {}
+      }
+      function persistSettings() {
+        try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+      }
+      function getActiveTab() {
+        return tabs.find(tb => tb.id === activeTabId) || tabs[0];
+      }
+
+      /* ============================================================
+         3. GLOBAL PORTAL MENU SYSTEM (100% Working on iPad & Desktop!)
+         ============================================================ */
+      function getMenuItems(menuId) {
+        switch (menuId) {
+          case 'file': return [
+            { cmd: 'new-file', label: t('cmd_new'), sc: 'Ctrl+N' },
+            { cmd: 'open-disk', label: t('cmd_open'), sc: 'Ctrl+O' },
+            { cmd: 'open-saved', label: t('cmd_saved'), sc: '' },
+            { sep: true },
+            { cmd: 'save-file', label: t('cmd_save'), sc: 'Ctrl+S' },
+            { cmd: 'save-as', label: t('cmd_save_as'), sc: 'Ctrl+Shift+S' },
+            { cmd: 'download-py', label: t('cmd_download'), sc: '' },
+            { sep: true },
+            { cmd: 'close-tab', label: t('cmd_close'), sc: 'Ctrl+W' }
+          ];
+          case 'edit': return [
+            { cmd: 'undo', label: t('cmd_undo'), sc: 'Ctrl+Z' },
+            { cmd: 'redo', label: t('cmd_redo'), sc: 'Ctrl+Y' },
+            { sep: true },
+            { cmd: 'cut', label: t('cmd_cut'), sc: 'Ctrl+X' },
+            { cmd: 'copy', label: t('cmd_copy'), sc: 'Ctrl+C' },
+            { cmd: 'paste', label: t('cmd_paste'), sc: 'Ctrl+V' },
+            { cmd: 'select-all', label: t('cmd_select_all'), sc: 'Ctrl+A' },
+            { sep: true },
+            { cmd: 'find', label: t('cmd_find'), sc: 'Ctrl+F' },
+            { cmd: 'goto-line', label: t('cmd_goto'), sc: 'Alt+G' }
+          ];
+          case 'format': return [
+            { cmd: 'indent', label: t('cmd_indent'), sc: 'Ctrl+]' },
+            { cmd: 'dedent', label: t('cmd_dedent'), sc: 'Ctrl+[' },
+            { sep: true },
+            { cmd: 'comment', label: t('cmd_comment'), sc: 'Alt+3' },
+            { cmd: 'uncomment', label: t('cmd_uncomment'), sc: 'Alt+4' }
+          ];
+          case 'run': return [
+            { cmd: 'run-module', label: t('cmd_run_module'), sc: 'F5', bold: true },
+            { cmd: 'run-selection', label: t('cmd_run_sel'), sc: 'Shift+F5' },
+            { cmd: 'check-module', label: t('cmd_check'), sc: 'Alt+X' },
+            { sep: true },
+            { cmd: 'focus-shell', label: t('cmd_shell'), sc: '' }
+          ];
+          case 'shell': return [
+            { cmd: 'restart-shell', label: t('cmd_restart'), sc: 'Ctrl+F6' },
+            { cmd: 'interrupt', label: t('cmd_interrupt'), sc: 'Ctrl+C' },
+            { sep: true },
+            { cmd: 'show-vars', label: t('cmd_vars'), sc: '' },
+            { cmd: 'clear-shell', label: t('cmd_clear'), sc: 'Ctrl+L' }
+          ];
+          case 'options': return [
+            { cmd: 'toggle-linenums', label: (settings.showLineNumbers ? '✓ ' : '   ') + t('show_lines_menu'), sc: '' },
+            { cmd: 'toggle-split-dir', label: settings.verticalSplit ? t('split_lr') : t('split_tb'), sc: '' },
+            { sep: true },
+            { cmd: 'configure-idle', label: t('cmd_config'), sc: '' }
+          ];
+          case 'examples': return [
+            { cmd: 'ex-hello', label: t('ex_1'), sc: '.py' },
+            { cmd: 'ex-input', label: t('ex_2'), sc: '.py' },
+            { cmd: 'ex-loops', label: t('ex_3'), sc: '.py' },
+            { cmd: 'ex-calc', label: t('ex_4'), sc: '.py' },
+            { cmd: 'ex-cipher', label: t('ex_5'), sc: '.py' },
+            { sep: true },
+            { cmd: 'ex-error', label: t('ex_6'), sc: '.py' }
+          ];
+          case 'help': return [
+            { cmd: 'about-idle', label: t('cmd_about'), sc: 'F1' }
+          ];
+          default: return [];
+        }
+      }
+
+      function closeMenuPortal() {
+        openMenuId = null;
+        menuPortal.classList.remove('open');
+        menuPortal.innerHTML = '';
+        document.querySelectorAll('.menu-trigger.active').forEach(b => b.classList.remove('active'));
+      }
+
+      function openMenuPortal(menuId, triggerBtn) {
+        if (openMenuId === menuId) {
+          closeMenuPortal();
+          return;
+        }
+        closeMenuPortal();
+        openMenuId = menuId;
+        triggerBtn.classList.add('active');
+
+        const items = getMenuItems(menuId);
+        items.forEach(item => {
+          if (item.sep) {
+            const sep = document.createElement('div');
+            sep.className = 'menu-sep';
+            menuPortal.appendChild(sep);
+            return;
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'menu-action';
+          btn.innerHTML = `<span>${item.bold ? '<strong>' + escapeHtml(item.label) + '</strong>' : escapeHtml(item.label)}</span><span class="menu-shortcut">${escapeHtml(item.sc || '')}</span>`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeMenuPortal();
+            executeCommand(item.cmd);
+          });
+          menuPortal.appendChild(btn);
+        });
+
+        menuPortal.classList.add('open');
+        const rect = triggerBtn.getBoundingClientRect();
+        const portalW = menuPortal.offsetWidth || 235;
+        let leftPos = settings.lang === 'ar' ? (rect.right - portalW) : rect.left;
+        leftPos = Math.max(8, Math.min(leftPos, window.innerWidth - portalW - 8));
+        menuPortal.style.top = (rect.bottom + 2) + 'px';
+        menuPortal.style.left = leftPos + 'px';
+      }
+
+      document.querySelectorAll('.menu-trigger').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openMenuPortal(btn.dataset.menuId, btn);
+        });
+      });
+
+      menuPortal.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('click', () => {
+        if (openMenuId) closeMenuPortal();
+      });
+
+      /* ============================================================
+         4. SYNTAX HIGHLIGHTER & EXACT ERROR LINE DIAGNOSTICS
+         ============================================================ */
+      const PY_KEYWORDS = new Set([
+        'False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await',
+        'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except',
+        'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is',
+        'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try',
+        'while', 'with', 'yield', 'match', 'case'
+      ]);
+
+      const PY_BUILTINS = new Set([
+        'abs', 'all', 'any', 'bin', 'bool', 'bytes', 'callable', 'chr', 'complex',
+        'dict', 'dir', 'divmod', 'enumerate', 'eval', 'exec', 'filter', 'float',
+        'format', 'frozenset', 'getattr', 'globals', 'hasattr', 'hash', 'help',
+        'hex', 'id', 'input', 'int', 'isinstance', 'iter', 'len', 'list', 'locals',
+        'map', 'max', 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print',
+        'range', 'repr', 'reversed', 'round', 'set', 'setattr', 'slice', 'sorted',
+        'str', 'sum', 'super', 'tuple', 'type', 'vars', 'zip', 'Exception',
+        'ValueError', 'TypeError', 'KeyError', 'IndexError', 'ZeroDivisionError',
+        'NameError', 'SyntaxError', 'IndentationError', 'RuntimeError'
+      ]);
+
+      const TOKEN_REGEX = /([fFrRbBuU]{0,2}"""[\s\S]*?"""|[fFrRbBuU]{0,2}'''[\s\S]*?'''|[fFrRbBuU]{0,2}"(?:\\.|[^"\\\n])*"|[fFrRbBuU]{0,2}'(?:\\.|[^'\\\n])*'|#[^\n]*|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+
+      function highlightPython(code) {
+        let out = '';
+        let lastIndex = 0;
+        let expectDefName = false;
+        let match;
+        TOKEN_REGEX.lastIndex = 0;
+
+        while ((match = TOKEN_REGEX.exec(code)) !== null) {
+          const idx = match.index;
+          if (idx > lastIndex) {
+            const gap = code.slice(lastIndex, idx);
+            out += escapeHtml(gap);
+            if (!/^\s+$/.test(gap)) expectDefName = false;
+          }
+          const tok = match[0];
+          const first = tok[0];
+          if (first === '#') {
+            out += `<span class="tok-com">${escapeHtml(tok)}</span>`;
+            expectDefName = false;
+          } else if (tok.endsWith('"') || tok.endsWith("'")) {
+            out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
+            expectDefName = false;
+          } else if (first === '@') {
+            out += `<span class="tok-dec">${escapeHtml(tok)}</span>`;
+            expectDefName = false;
+          } else if (first >= '0' && first <= '9') {
+            out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
+            expectDefName = false;
+          } else if (expectDefName) {
+            out += `<span class="tok-def">${escapeHtml(tok)}</span>`;
+            expectDefName = false;
+          } else if (PY_KEYWORDS.has(tok)) {
+            out += `<span class="tok-kw">${escapeHtml(tok)}</span>`;
+            expectDefName = (tok === 'def' || tok === 'class');
+          } else if (PY_BUILTINS.has(tok)) {
+            out += `<span class="tok-bi">${escapeHtml(tok)}</span>`;
+          } else {
+            out += escapeHtml(tok);
+          }
+          lastIndex = TOKEN_REGEX.lastIndex;
+        }
+        if (lastIndex < code.length) out += escapeHtml(code.slice(lastIndex));
+        if (code.endsWith('\n') || code.length === 0) out += '\n';
+        return out;
+      }
+
+      function clearErrorHighlight() {
+        const had = currentErrorLine !== null;
+        currentErrorLine = null;
+        errorDiag.classList.remove('show');
+        if (had) renderEditor();
+        else renderLineNumbers();
+      }
+
+      function getFriendlyErrorHint(errType, errMsg, lineCode) {
+        const isAr = settings.lang === 'ar';
+        const lower = (errMsg || '').toLowerCase();
+        const trimmed = (lineCode || '').trim();
+
+        if (errType === 'SyntaxError' || lower.includes('syntax') || lower.includes('bad input') || lower.includes('parseerror')) {
+          if (/^(if|elif|while)\s+.*[^=!<>]=[^=]/.test(trimmed)) {
+            return isAr
+              ? 'استخدمت علامة (=) بدلاً من (==) للمقارنة داخل الشرط.'
+              : 'You used "=" instead of "==" for comparison inside a condition.';
+          }
+          if (/^(if|elif|else|for|while|def|class|try|except|finally|with)\b/.test(trimmed) && !trimmed.endsWith(':')) {
+            return isAr
+              ? 'نسيت وضع نقطتين (:) في نهاية السطر.'
+              : 'Missing colon (:) at the end of this statement.';
+          }
+          if (trimmed.split('(').length !== trimmed.split(')').length || trimmed.split('[').length !== trimmed.split(']').length) {
+            return isAr
+              ? 'يوجد قوس مفتوح بدون إغلاق — تحقق من الأقواس () و [].'
+              : 'Unmatched parentheses () or brackets [].';
+          }
+          if (lower.includes('unterminated') || lower.includes('eol') || lower.includes('string')) {
+            return isAr
+              ? 'نسيت إغلاق علامة التنصيص (" أو \') في نهاية النص.'
+              : 'Unterminated string — missing closing quote.';
+          }
+          return isAr
+            ? 'خطأ نحوي في هذا السطر — راجع الأقواس وعلامات التنصيص والنقطتين (:).'
+            : 'Syntax error on this line — check quotes, colons (:), and parentheses.';
+        }
+        if (errType === 'IndentationError' || lower.includes('indent')) {
+          return isAr
+            ? 'خطأ في المسافات البادئة (Indentation) — استخدم 4 مسافات متساوية داخل الجمل.'
+            : 'Indentation error — indent lines inside blocks consistently with 4 spaces.';
+        }
+        if (errType === 'NameError') {
+          const m = errMsg.match(/name ['"]([^'"]+)['"]/i);
+          const v = m ? m[1] : '';
+          return isAr
+            ? `المتغير أو الدالة "${v}" غير معرّف — تأكد من الإملاء أو عرّفه قبل الاستخدام.`
+            : `Name "${v}" is not defined — check spelling or define it first.`;
+        }
+        if (errType === 'ZeroDivisionError') {
+          return isAr ? 'لا يمكن القسمة على صفر (0).' : 'Division by zero is not allowed.';
+        }
+        if (errType === 'ValueError') {
+          return isAr ? 'قيمة غير صالحة للتحويل (مثلاً نص داخل int أو float).' : 'Invalid value for conversion (e.g. non-number in int/float).';
+        }
+        if (errType === 'TypeError') {
+          return isAr ? 'عدم تطابق نوع البيانات (مثل جمع نص مع رقم بدون str()).' : 'Type mismatch (e.g. adding string and number without str()).';
+        }
+        if (errType === 'IndexError') {
+          return isAr ? 'الفهرس خارج حدود القائمة أو النص (الترقيم يبدأ من 0).' : 'Index out of range (indexing starts at 0).';
+        }
+        return isAr ? 'راجع هذا السطر للتأكد من صحة الصيغة والمتغيرات.' : 'Check this line for typos or invalid values.';
+      }
+
+      function showCodeError(errType, errMsg, lineNum) {
+        const lines = codeInputEl.value.split('\n');
+        const validLine = lineNum && lineNum >= 1 && lineNum <= lines.length ? lineNum : null;
+        currentErrorLine = validLine;
+        renderEditor();
+
+        const lineCode = validLine ? lines[validLine - 1] : '';
+        const locText = validLine ? (settings.lang === 'ar' ? `السطر ${validLine}` : `Line ${validLine}`) : '';
+
+        errDiagTitle.textContent = `${errType}${locText ? ' (' + locText + ')' : ''}: ${errMsg}`;
+        const snippet = lineCode.trim() ? `  ←  [ ${lineCode.trim()} ]` : '';
+        errDiagHint.textContent = getFriendlyErrorHint(errType, errMsg, lineCode) + snippet;
+        document.getElementById('btnJumpToError').style.display = validLine ? 'inline-flex' : 'none';
+        errorDiag.classList.add('show');
+
+        if (validLine) {
+          const lh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--code-lh')) || 22;
+          codeInputEl.scrollTop = Math.max(0, (validLine - 3) * lh);
+          syncScroll();
+        }
+
+        const tab = getActiveTab();
+        appendShellLine('Traceback (most recent call last):', 'shell-stderr');
+        if (validLine) {
+          appendShellLine(`  File "${tab.name}", line ${validLine}`, 'shell-stderr');
+          if (lineCode.trim()) appendShellLine(`    ${lineCode.trim()}`, 'shell-stderr');
+        }
+        appendShellLine(`${errType}: ${errMsg}`, 'shell-stderr');
+        appendShellLine(`💡 ${errDiagHint.textContent}`, 'shell-stderr');
+      }
+
+      function quickSyntaxCheck(code) {
+        const lines = code.split('\n');
+        let parenDepth = 0, bracketDepth = 0, braceDepth = 0;
+        let openLine = 1;
+
+        for (let i = 0; i < lines.length; i++) {
+          const lineNo = i + 1;
+          const raw = lines[i];
+          const trimmed = raw.trim();
+          if (!trimmed || trimmed.startsWith('#')) continue;
+
+          let inStr = null, escaped = false, codePart = '';
+          for (let j = 0; j < raw.length; j++) {
+            const ch = raw[j];
+            if (escaped) { escaped = false; continue; }
+            if (inStr) {
+              if (ch === '\\') { escaped = true; continue; }
+              if (ch === inStr) inStr = null;
+              continue;
+            }
+            if (ch === '#') break;
+            if (ch === '"' || ch === "'") {
+              if (raw.slice(j, j + 3) === ch.repeat(3)) { inStr = null; break; }
+              inStr = ch;
+              continue;
+            }
+            codePart += ch;
+            if (ch === '(') { if (parenDepth === 0) openLine = lineNo; parenDepth++; }
+            else if (ch === ')') parenDepth--;
+            else if (ch === '[') { if (bracketDepth === 0) openLine = lineNo; bracketDepth++; }
+            else if (ch === ']') bracketDepth--;
+            else if (ch === '{') { if (braceDepth === 0) openLine = lineNo; braceDepth++; }
+            else if (ch === '}') braceDepth--;
+            if (parenDepth < 0 || bracketDepth < 0 || braceDepth < 0) {
+              return { type: 'SyntaxError', msg: `unmatched '${ch}'`, line: lineNo };
+            }
+          }
+          if (inStr) return { type: 'SyntaxError', msg: 'unterminated string literal', line: lineNo };
+
+          const cp = codePart.trim();
+          if (parenDepth === 0 && bracketDepth === 0 && braceDepth === 0) {
+            if (/^(if|elif|else|for|while|def|class|try|except|finally|with)\b/.test(cp)) {
+              if (!cp.endsWith(':') && !cp.includes(':')) {
+                return { type: 'SyntaxError', msg: "expected ':'", line: lineNo };
+              }
+              if (/^(if|elif|while)\s+.*[^=!<>]=[^=]/.test(cp)) {
+                return { type: 'SyntaxError', msg: "invalid syntax (use '==' instead of '=')", line: lineNo };
+              }
+            }
+          }
+        }
+        if (parenDepth > 0) return { type: 'SyntaxError', msg: "'(' was never closed", line: openLine };
+        if (bracketDepth > 0) return { type: 'SyntaxError', msg: "'[' was never closed", line: openLine };
+        if (braceDepth > 0) return { type: 'SyntaxError', msg: "'{' was never closed", line: openLine };
+        return null;
+      }
+
+      /* ============================================================
+         5. F-STRING PREPROCESSOR + BUILT-IN PYTHON 3 ENGINE + SKULPT
+         ============================================================ */
+      function preprocessFStrings(code) {
+        return code.split('\n').map(line => {
+          if (line.trim().startsWith('#')) return line;
+          let out = '', i = 0;
+          while (i < line.length) {
+            const ch = line[i];
+            if (ch === '#') { out += line.slice(i); break; }
+            if ((ch === 'f' || ch === 'F') && (line[i + 1] === '"' || line[i + 1] === "'") &&
+                (i === 0 || !/[A-Za-z0-9_]/.test(line[i - 1]))) {
+              const quote = line[i + 1];
+              let j = i + 2, content = '', esc = false, closed = false;
+              while (j < line.length) {
+                const c = line[j];
+                if (esc) { content += c; esc = false; j++; continue; }
+                if (c === '\\') { content += c; esc = true; j++; continue; }
+                if (c === quote) { closed = true; j++; break; }
+                content += c; j++;
+              }
+              if (closed) {
+                const exprs = [];
+                const tpl = content.replace(/\{([^{}]+)\}/g, (_, inner) => {
+                  const ci = inner.indexOf(':');
+                  if (ci !== -1 && !inner.slice(0, ci).includes('?')) {
+                    exprs.push(inner.slice(0, ci).trim());
+                    return `{:${inner.slice(ci + 1).trim()}}`;
+                  }
+                  exprs.push(inner.trim());
+                  return '{}';
+                });
+                out += exprs.length ? `(${quote}${tpl}${quote}.format(${exprs.join(', ')}))` : `${quote}${tpl}${quote}`;
+                i = j;
+                continue;
+              }
+            }
+            if (ch === '"' || ch === "'") {
+              const q = ch; out += ch; i++;
+              let esc = false;
+              while (i < line.length) {
+                const c = line[i]; out += c; i++;
+                if (esc) { esc = false; continue; }
+                if (c === '\\') { esc = true; continue; }
+                if (c === q) break;
+              }
+              continue;
+            }
+            out += ch; i++;
+          }
+          return out;
+        }).join('\n');
+      }
+
+      const BuiltinPython = (function () {
+        class PyError extends Error {
+          constructor(type, msg, line) { super(msg); this.pyType = type; this.pyMsg = msg; this.pyLine = line; }
+        }
+        class BreakSignal {}
+        class ContinueSignal {}
+        class ReturnSignal { constructor(val) { this.val = val; } }
+
+        function pyStr(v) {
+          if (v === null || v === undefined) return 'None';
+          if (v === true) return 'True';
+          if (v === false) return 'False';
+          if (Array.isArray(v)) return '[' + v.map(pyRepr).join(', ') + ']';
+          if (typeof v === 'object') return '{' + Object.entries(v).map(([k, val]) => `${pyRepr(k)}: ${pyRepr(val)}`).join(', ') + '}';
+          return String(v);
+        }
+        function pyRepr(v) { return typeof v === 'string' ? `'${v}'` : pyStr(v); }
+        function pyBool(v) {
+          if (v === null || v === undefined || v === false || v === 0 || v === '') return false;
+          if (Array.isArray(v)) return v.length > 0;
+          if (typeof v === 'object') return Object.keys(v).length > 0;
+          return true;
+        }
+
+        if (!String.prototype.__pyFormat) {
+          Object.defineProperty(String.prototype, '__pyFormat', {
+            value: function (...args) {
+              let idx = 0;
+              return this.replace(/\{(?::([^}]*))?\}/g, (_, spec) => {
+                const val = args[idx++];
+                if (spec && /^\d+$/.test(spec)) return String(val).padStart(parseInt(spec, 10), ' ');
+                return pyStr(val);
+              });
+            },
+            enumerable: false
+          });
+        }
+
+        function parseLines(code) {
+          const rawLines = code.split('\n');
+          const out = [];
+          for (let i = 0; i < rawLines.length; i++) {
+            const raw = rawLines[i].replace(/\t/g, '    ');
+            let clean = '', inS = null, esc = false;
+            for (let j = 0; j < raw.length; j++) {
+              const c = raw[j];
+              if (esc) { clean += c; esc = false; continue; }
+              if (inS) { clean += c; if (c === '\\') esc = true; else if (c === inS) inS = null; continue; }
+              if (c === '#') break;
+              if (c === '"' || c === "'") inS = c;
+              clean += c;
+            }
+            if (!clean.trim()) continue;
+            out.push({ lineNo: i + 1, indent: clean.match(/^ */)[0].length, text: clean.trim() });
+          }
+          return out;
+        }
+
+        function makeEnv(baseEnv, writeOut, readIn) {
+          return Object.assign({
+            True: true, False: false, None: null,
+            print: (...args) => { writeOut(args.map(pyStr).join(' ') + '\n'); return null; },
+            input: async (prompt = '') => await readIn(prompt === undefined ? '' : pyStr(prompt)),
+            int: (x) => { const n = parseInt(x, 10); if (Number.isNaN(n)) throw new PyError('ValueError', `invalid literal for int(): '${x}'`); return n; },
+            float: (x) => { const n = parseFloat(x); if (Number.isNaN(n)) throw new PyError('ValueError', `could not convert string to float: '${x}'`); return n; },
+            str: (x) => pyStr(x),
+            bool: (x) => pyBool(x),
+            len: (x) => {
+              if (typeof x === 'string' || Array.isArray(x)) return x.length;
+              if (x && typeof x === 'object') return Object.keys(x).length;
+              throw new PyError('TypeError', 'object has no len()');
+            },
+            range: (...args) => {
+              let start = 0, stop = 0, step = 1;
+              if (args.length === 1) stop = args[0];
+              else if (args.length === 2) [start, stop] = args;
+              else if (args.length === 3) [start, stop, step] = args;
+              if (step === 0) throw new PyError('ValueError', 'range() step must not be zero');
+              const arr = [];
+              if (step > 0) for (let i = start; i < stop; i += step) arr.push(i);
+              else for (let i = start; i > stop; i += step) arr.push(i);
+              return arr;
+            },
+            abs: Math.abs,
+            round: (x, d = 0) => Number(x.toFixed(d)),
+            min: (...a) => Math.min(...(a.length === 1 && Array.isArray(a[0]) ? a[0] : a)),
+            max: (...a) => Math.max(...(a.length === 1 && Array.isArray(a[0]) ? a[0] : a)),
+            sum: (arr) => arr.reduce((a, b) => a + b, 0),
+            sorted: (arr) => [...arr].sort((a, b) => a > b ? 1 : a < b ? -1 : 0),
+            chr: (n) => String.fromCharCode(n),
+            ord: (c) => String(c).charCodeAt(0),
+            pow: Math.pow,
+            list: (x) => x ? [...x] : [],
+            enumerate: (arr, start = 0) => [...arr].map((v, i) => [i + start, v]),
+            type: (x) => `<class '${Array.isArray(x) ? 'list' : typeof x === 'number' ? (Number.isInteger(x) ? 'int' : 'float') : typeof x === 'string' ? 'str' : typeof x === 'boolean' ? 'bool' : 'object'}'>`,
+            math: { sqrt: Math.sqrt, pi: Math.PI, e: Math.E, floor: Math.floor, ceil: Math.ceil, sin: Math.sin, cos: Math.cos, tan: Math.tan, pow: Math.pow, log: Math.log },
+            random: { random: () => Math.random(), randint: (a, b) => Math.floor(Math.random() * (b - a + 1)) + a, choice: (arr) => arr[Math.floor(Math.random() * arr.length)] }
+          }, baseEnv || {});
+        }
+
+        function pyToJsExpr(expr) {
+          let js = preprocessFStrings(expr);
+          let out = '', i = 0;
+          while (i < js.length) {
+            const c = js[i];
+            if (c === '"' || c === "'") {
+              const q = c; out += c; i++;
+              let esc = false;
+              while (i < js.length) {
+                const ch = js[i]; out += ch; i++;
+                if (esc) { esc = false; continue; }
+                if (ch === '\\') { esc = true; continue; }
+                if (ch === q) break;
+              }
+              continue;
+            }
+            if (js.slice(i, i + 2) === '//') { out += ' / '; i += 2; continue; }
+            out += c; i++;
+          }
+          const ternary = out.match(/^(.+?)\s+if\s+(.+?)\s+else\s+(.+)$/);
+          if (ternary) out = `((${ternary[2]}) ? (${ternary[1]}) : (${ternary[3]}))`;
+          return out
+            .replace(/\band\b/g, '&&')
+            .replace(/\bor\b/g, '||')
+            .replace(/\bnot\s+/g, '!')
+            .replace(/\binput\s*\(/g, 'await input(')
+            .replace(/\.strip\(\)/g, '.trim()')
+            .replace(/\.lower\(\)/g, '.toLowerCase()')
+            .replace(/\.upper\(\)/g, '.toUpperCase()')
+            .replace(/\.isalpha\(\)/g, '.match(/^[A-Za-z]+$/) !== null')
+            .replace(/\.isdigit\(\)/g, '.match(/^\\d+$/) !== null')
+            .replace(/\.isupper\(\)/g, '.match(/^[A-Z]+$/) !== null')
+            .replace(/\.islower\(\)/g, '.match(/^[a-z]+$/) !== null')
+            .replace(/\.append\(/g, '.push(')
+            .replace(/\.format\(/g, '.__pyFormat(');
+        }
+
+        async function evalExpr(expr, env, lineNo) {
+          const jsExpr = pyToJsExpr(expr);
+          const keys = Object.keys(env);
+          const vals = keys.map(k => env[k]);
+          try {
+            const AsyncFn = Object.getPrototypeOf(async function () {}).constructor;
+            const fn = new AsyncFn(...keys, `return (${jsExpr});`);
+            const res = await fn(...vals);
+            if (typeof res === 'number' && !Number.isFinite(res)) {
+              throw new PyError('ZeroDivisionError', 'division by zero', lineNo);
+            }
+            return res;
+          } catch (err) {
+            if (err instanceof PyError) { if (!err.pyLine) err.pyLine = lineNo; throw err; }
+            const msg = err.message || String(err);
+            const refM = msg.match(/(\w+) is not defined/);
+            if (refM) throw new PyError('NameError', `name '${refM[1]}' is not defined`, lineNo);
+            throw new PyError('SyntaxError', msg, lineNo);
+          }
+        }
+
+        function collectBlock(stmts, startIdx, parentIndent) {
+          const block = [];
+          let i = startIdx;
+          while (i < stmts.length && stmts[i].indent > parentIndent) { block.push(stmts[i]); i++; }
+          return { block, nextIdx: i };
+        }
+
+        async function execBlock(stmts, env, depth = 0) {
+          if (depth > 200) throw new PyError('RecursionError', 'maximum recursion depth exceeded', stmts[0]?.lineNo);
+          let i = 0, lastVal = undefined;
+          while (i < stmts.length) {
+            const st = stmts[i], txt = st.text;
+            if (txt === 'pass') { i++; continue; }
+            if (txt === 'break') throw new BreakSignal();
+            if (txt === 'continue') throw new ContinueSignal();
+            if (txt.startsWith('return')) {
+              const e = txt.slice(6).trim();
+              throw new ReturnSignal(e ? await evalExpr(e, env, st.lineNo) : null);
+            }
+            if (txt.startsWith('import ') || txt.startsWith('from ')) { i++; continue; }
+
+            const defM = txt.match(/^def\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*:$/);
+            if (defM) {
+              const fnName = defM[1];
+              const params = defM[2].split(',').map(p => p.trim()).filter(Boolean);
+              const { block, nextIdx } = collectBlock(stmts, i + 1, st.indent);
+              if (block.length === 0) throw new PyError('IndentationError', 'expected an indented block', st.lineNo + 1);
+              env[fnName] = async (...callArgs) => {
+                const localEnv = Object.assign({}, env);
+                params.forEach((p, idx) => { localEnv[p] = callArgs[idx]; });
+                try { await execBlock(block, localEnv, depth + 1); return null; }
+                catch (sig) { if (sig instanceof ReturnSignal) return sig.val; throw sig; }
+              };
+              i = nextIdx; continue;
+            }
+
+            if (txt.startsWith('if ') && txt.endsWith(':')) {
+              const branches = [];
+              let cur = i;
+              while (cur < stmts.length && stmts[cur].indent === st.indent) {
+                const tLine = stmts[cur].text;
+                if (cur === i && tLine.startsWith('if ') && tLine.endsWith(':')) {
+                  const { block, nextIdx } = collectBlock(stmts, cur + 1, st.indent);
+                  if (block.length === 0) throw new PyError('IndentationError', 'expected an indented block', stmts[cur].lineNo + 1);
+                  branches.push({ cond: tLine.slice(3, -1).trim(), block, lineNo: stmts[cur].lineNo });
+                  cur = nextIdx;
+                } else if (tLine.startsWith('elif ') && tLine.endsWith(':')) {
+                  const { block, nextIdx } = collectBlock(stmts, cur + 1, st.indent);
+                  if (block.length === 0) throw new PyError('IndentationError', 'expected an indented block', stmts[cur].lineNo + 1);
+                  branches.push({ cond: tLine.slice(5, -1).trim(), block, lineNo: stmts[cur].lineNo });
+                  cur = nextIdx;
+                } else if (tLine === 'else:') {
+                  const { block, nextIdx } = collectBlock(stmts, cur + 1, st.indent);
+                  if (block.length === 0) throw new PyError('IndentationError', 'expected an indented block', stmts[cur].lineNo + 1);
+                  branches.push({ cond: null, block, lineNo: stmts[cur].lineNo });
+                  cur = nextIdx; break;
+                } else break;
+              }
+              for (const br of branches) {
+                if (br.cond === null || pyBool(await evalExpr(br.cond, env, br.lineNo))) {
+                  await execBlock(br.block, env, depth + 1);
+                  break;
+                }
+              }
+              i = cur; continue;
+            }
+
+            const forM = txt.match(/^for\s+([A-Za-z_]\w*)\s+in\s+(.+):$/);
+            if (forM) {
+              const varName = forM[1];
+              const iterVal = await evalExpr(forM[2].trim(), env, st.lineNo);
+              const { block, nextIdx } = collectBlock(stmts, i + 1, st.indent);
+              if (block.length === 0) throw new PyError('IndentationError', 'expected an indented block', st.lineNo + 1);
+              for (const item of iterVal) {
+                env[varName] = item;
+                try { await execBlock(block, env, depth + 1); }
+                catch (sig) { if (sig instanceof BreakSignal) break; if (sig instanceof ContinueSignal) continue; throw sig; }
+              }
+              i = nextIdx; continue;
+            }
+
+            if (txt.startsWith('while ') && txt.endsWith(':')) {
+              const condExpr = txt.slice(6, -1).trim();
+              const { block, nextIdx } = collectBlock(stmts, i + 1, st.indent);
+              if (block.length === 0) throw new PyError('IndentationError', 'expected an indented block', st.lineNo + 1);
+              let guard = 0;
+              while (pyBool(await evalExpr(condExpr, env, st.lineNo))) {
+                if (++guard > 10000) throw new PyError('RuntimeError', 'Loop limit exceeded (infinite loop?)', st.lineNo);
+                try { await execBlock(block, env, depth + 1); }
+                catch (sig) { if (sig instanceof BreakSignal) break; if (sig instanceof ContinueSignal) continue; throw sig; }
+              }
+              i = nextIdx; continue;
+            }
+
+            const augM = txt.match(/^([A-Za-z_]\w*)\s*(\+=|-=|\*=|\/=|%=|\*\*=)\s*(.+)$/);
+            if (augM) {
+              const [, name, op, rhs] = augM;
+              if (!(name in env)) throw new PyError('NameError', `name '${name}' is not defined`, st.lineNo);
+              const val = await evalExpr(rhs, env, st.lineNo);
+              if (op === '+=') env[name] += val;
+              else if (op === '-=') env[name] -= val;
+              else if (op === '*=') env[name] *= val;
+              else if (op === '/=') { if (val === 0) throw new PyError('ZeroDivisionError', 'division by zero', st.lineNo); env[name] /= val; }
+              else if (op === '%=') env[name] %= val;
+              else if (op === '**=') env[name] = Math.pow(env[name], val);
+              i++; continue;
+            }
+
+            const eqM = txt.match(/^([A-Za-z_]\w*)\s*=(?!=)\s*(.+)$/);
+            if (eqM) {
+              const [, name, rhs] = eqM;
+              let val = await evalExpr(rhs, env, st.lineNo);
+              if (val && typeof val.then === 'function') val = await val;
+              env[name] = val;
+              i++; continue;
+            }
+
+            let val = await evalExpr(txt, env, st.lineNo);
+            if (val && typeof val.then === 'function') val = await val;
+            lastVal = val;
+            i++;
+          }
+          return lastVal;
+        }
+
+        async function run(code, baseEnv, writeOut, readIn, isRepl = false) {
+          const env = makeEnv(baseEnv, writeOut, readIn);
+          const stmts = parseLines(code);
+          const lastVal = await execBlock(stmts, env, 0);
+          if (baseEnv) {
+            Object.keys(env).forEach(k => {
+              if (!['True', 'False', 'None', 'print', 'input', 'math', 'random'].includes(k)) baseEnv[k] = env[k];
+            });
+          }
+          if (isRepl && lastVal !== undefined && lastVal !== null) writeOut(pyRepr(lastVal) + '\n');
+        }
+        return { run };
+      })();
+
+      async function executePythonCode(rawCode, filename, isRepl = false) {
+        const synErr = quickSyntaxCheck(rawCode);
+        if (synErr) {
+          showCodeError(synErr.type, synErr.msg, isRepl ? null : synErr.line);
+          return false;
+        }
+
+        const useSkulpt = (typeof Sk !== 'undefined' && Sk.misceval && Sk.importMainWithBody && Sk.builtinFiles && Sk.builtinFiles.files);
+        if (useSkulpt && !isRepl) {
+          const processed = preprocessFStrings(rawCode);
+          return new Promise((resolve) => {
+            Sk.configure({
+              output: (text) => appendShellText(text, 'shell-stdout'),
+              read: (x) => {
+                if (!Sk.builtinFiles || Sk.builtinFiles.files[x] === undefined) throw "File not found: '" + x + "'";
+                return Sk.builtinFiles.files[x];
+              },
+              inputfun: (prompt) => idleAsyncInput(prompt || ''),
+              inputfunTakesPrompt: true,
+              __future__: Sk.python3
+            });
+
+            Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, processed, true)).then(
+              () => resolve(true),
+              (err) => {
+                const errType = (err && err.tp$name) ? err.tp$name : 'Error';
+                let errMsg = err ? String(err) : 'Unknown error';
+                let lineNum = null;
+
+                if (err && err.traceback && err.traceback.length > 0) {
+                  const stdinFrames = err.traceback.filter(f => !f.filename || f.filename.includes('<stdin>'));
+                  const targetFrame = stdinFrames.length > 0 ? stdinFrames[stdinFrames.length - 1] : err.traceback[err.traceback.length - 1];
+                  lineNum = (targetFrame && targetFrame.lineno) ? targetFrame.lineno : null;
+                }
+                if (!lineNum && err && typeof err.lineno === 'number') lineNum = err.lineno;
+                if (!lineNum && err && err.args && Array.isArray(err.args.v) && err.args.v[2] && typeof err.args.v[2].v === 'number') {
+                  lineNum = err.args.v[2].v;
+                }
+                if (!lineNum) {
+                  const lm = errMsg.match(/line\s+(\d+)/i);
+                  if (lm) lineNum = parseInt(lm[1], 10);
+                }
+
+                errMsg = errMsg.replace(new RegExp('^' + errType + ':\\s*'), '').replace(/\s+on line \d+$/i, '').trim();
+                showCodeError(errType, errMsg, lineNum);
+                resolve(false);
+              }
+            );
+          });
+        }
+
+        try {
+          await BuiltinPython.run(
+            rawCode,
+            isRepl ? shellEnv : (shellEnv = {}),
+            (text) => appendShellText(text, 'shell-stdout'),
+            (prompt) => idleAsyncInput(prompt),
+            isRepl
+          );
+          return true;
+        } catch (err) {
+          showCodeError(err.pyType || 'Error', err.pyMsg || err.message || String(err), isRepl ? null : (err.pyLine || null));
+          return false;
+        }
+      }
+
+      /* ============================================================
+         6. SHELL & RUN EXECUTION (First-Tap Guaranteed!)
+         ============================================================ */
+      function idleAsyncInput(promptText = '') {
+        shellPromptPrefix.textContent = String(promptText);
+        shellPromptPrefix.classList.add('stdin-prompt');
+        shellInput.disabled = false;
+        shellInput.value = '';
+        shellInput.placeholder = settings.lang === 'ar' ? 'اكتب القيمة واضغط Enter...' : 'Type input and press Enter...';
+        shellInput.classList.add('stdin-active');
+        shellInputRow.style.display = 'flex';
+        scrollShellToBottom();
+        shellInput.focus();
+        return new Promise((resolve, reject) => {
+          pendingInputResolve = resolve;
+          pendingInputReject = reject;
+        });
+      }
+
+      async function runModule(selectionOnly = false) {
+        if (isRunning) {
+          showToast(settings.lang === 'ar' ? 'الكود قيد التشغيل...' : 'Already running...');
+          return;
+        }
+        const tab = getActiveTab();
+        tab.code = codeInputEl.value;
+        let codeToRun = tab.code;
+
+        if (selectionOnly) {
+          const s = codeInputEl.selectionStart, e = codeInputEl.selectionEnd;
+          if (s !== e) codeToRun = tab.code.slice(s, e);
+          else {
+            const ls = tab.code.lastIndexOf('\n', s - 1) + 1;
+            let le = tab.code.indexOf('\n', s);
+            if (le === -1) le = tab.code.length;
+            codeToRun = tab.code.slice(ls, le);
+          }
+        }
+
+        if (settings.viewMode === 'editor') {
+          if (window.innerWidth <= 820) setViewMode('shell');
+          else setViewMode('split');
+        }
+
+        clearErrorHighlight();
+        isRunning = true;
+        engineDot.classList.add('running');
+        statusMessage.textContent = t('running_msg');
+        shellInputRow.style.display = 'none';
+
+        if (settings.ide === 'pycharm') {
+          appendShellLine(`\n/usr/bin/python3 /project/${tab.name}`, 'shell-restart');
+        } else {
+          appendShellLine(`\n======================= RESTART: /${tab.name} =======================`, 'shell-restart');
+        }
+
+        const ok = await executePythonCode(codeToRun, tab.name, false);
+        if (settings.ide === 'pycharm') {
+          appendShellLine(`\nProcess finished with exit code ${ok ? 0 : 1}`, 'shell-meta');
+        }
+        finishExecution(ok);
+      }
+
+      function finishExecution(ok = true) {
+        isRunning = false;
+        pendingInputResolve = null;
+        pendingInputReject = null;
+        engineDot.classList.remove('running');
+        shellInput.classList.remove('stdin-active');
+        shellInput.placeholder = '';
+        shellPromptPrefix.classList.remove('stdin-prompt');
+        shellPromptPrefix.textContent = shellMultilineBuf.length ? '... ' : '>>> ';
+        shellInputRow.style.display = 'flex';
+        shellInput.disabled = false;
+        statusMessage.textContent = ok ? t('finished_msg') : (settings.lang === 'ar' ? 'يوجد خطأ في الكود — راجع السطر المحدد بالأحمر' : 'Error detected — check highlighted line');
+        scrollShellToBottom();
+      }
+
+      function checkModuleSyntax() {
+        const synErr = quickSyntaxCheck(codeInputEl.value);
+        if (!synErr) {
+          clearErrorHighlight();
+          showToast(t('syntax_ok'));
+          statusMessage.textContent = t('syntax_ok');
+        } else {
+          showCodeError(synErr.type, synErr.msg, synErr.line);
+        }
+      }
+
+      function restartShell() {
+        if (pendingInputReject) pendingInputReject(new Error('KeyboardInterrupt'));
+        shellEnv = {};
+        shellMultilineBuf = [];
+        finishExecution(true);
+        appendShellLine('\n======================= RESTART: Shell =======================', 'shell-restart');
+        shellInput.focus();
+      }
+
+      function interruptExecution() {
+        if (pendingInputReject) {
+          const rej = pendingInputReject;
+          pendingInputResolve = null;
+          pendingInputReject = null;
+          appendShellLine(shellPromptPrefix.textContent + shellInput.value + '^C', 'shell-stderr');
+          shellInput.value = '';
+          rej(new Error('KeyboardInterrupt'));
+        }
+      }
+
+      function appendShellText(text, cls) {
+        const span = document.createElement('span');
+        span.className = 'shell-line ' + (cls || '');
+        span.textContent = text;
+        shellOutput.appendChild(span);
+        scrollShellToBottom();
+      }
+      function appendShellLine(text, cls) {
+        const div = document.createElement('div');
+        div.className = 'shell-line ' + (cls || '');
+        div.textContent = text;
+        shellOutput.appendChild(div);
+        scrollShellToBottom();
+      }
+      function appendShellPromptRecord(sym, codeText) {
+        const div = document.createElement('div');
+        div.className = 'shell-line';
+        const p = document.createElement('span');
+        p.className = 'shell-prompt-symbol';
+        p.textContent = sym;
+        const c = document.createElement('span');
+        c.className = 'shell-user-code';
+        c.innerHTML = highlightPython(codeText).replace(/\n$/, '');
+        div.appendChild(p);
+        div.appendChild(c);
+        shellOutput.appendChild(div);
+        scrollShellToBottom();
+      }
+      function scrollShellToBottom() {
+        shellBody.scrollTop = shellBody.scrollHeight;
+        requestAnimationFrame(() => { shellBody.scrollTop = shellBody.scrollHeight; });
+      }
+      function clearShellUI() {
+        shellOutput.innerHTML = '';
+        shellMultilineBuf = [];
+        if (!pendingInputResolve) {
+          shellPromptPrefix.textContent = '>>> ';
+          shellPromptPrefix.classList.remove('stdin-prompt');
+        }
+      }
+      function printBanner() {
+        clearShellUI();
+        if (settings.ide === 'pycharm') {
+          appendShellLine('PyCharm Python 3.12 Console — Interactive Mode', 'shell-banner');
+          appendShellLine('Click ▶ Run (F5) or type Python commands below.', 'shell-meta');
+        } else {
+          appendShellLine('Python 3.12.7 (IDLE Interactive Environment)', 'shell-banner');
+          appendShellLine('Type "help", "copyright", "credits" or "license()" for more information.', 'shell-banner');
+        }
+      }
+
+      shellInput.addEventListener('keydown', async (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && shellInput.selectionStart === shellInput.selectionEnd) {
+          e.preventDefault();
+          if (pendingInputReject) interruptExecution();
+          else if (shellMultilineBuf.length > 0) {
+            appendShellPromptRecord('... ', shellInput.value + '^C');
+            appendShellLine('KeyboardInterrupt', 'shell-stderr');
+            shellMultilineBuf = []; shellInput.value = ''; shellPromptPrefix.textContent = '>>> ';
+          }
+          return;
+        }
+        if (!pendingInputResolve && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+          if (!shellHistory.length) return;
+          e.preventDefault();
+          if (e.key === 'ArrowUp') shellHistoryIdx = shellHistoryIdx === -1 ? shellHistory.length - 1 : Math.max(0, shellHistoryIdx - 1);
+          else {
+            if (shellHistoryIdx === -1) return;
+            shellHistoryIdx++;
+            if (shellHistoryIdx >= shellHistory.length) { shellHistoryIdx = -1; shellInput.value = ''; return; }
+          }
+          shellInput.value = shellHistory[shellHistoryIdx] || '';
+          return;
+        }
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const s = shellInput.selectionStart, end = shellInput.selectionEnd;
+          shellInput.value = shellInput.value.slice(0, s) + '    ' + shellInput.value.slice(end);
+          shellInput.selectionStart = shellInput.selectionEnd = s + 4;
+          return;
+        }
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const val = shellInput.value;
+        shellInput.value = '';
+
+        if (pendingInputResolve) {
+          const promptShown = shellPromptPrefix.textContent;
+          const div = document.createElement('div');
+          div.className = 'shell-line';
+          if (promptShown) { const p = document.createElement('span'); p.className = 'shell-stdout'; p.textContent = promptShown; div.appendChild(p); }
+          const ans = document.createElement('span'); ans.className = 'shell-user-code'; ans.textContent = val; div.appendChild(ans);
+          shellOutput.appendChild(div);
+          const res = pendingInputResolve;
+          pendingInputResolve = null; pendingInputReject = null;
+          shellInput.classList.remove('stdin-active'); shellInputRow.style.display = 'none';
+          scrollShellToBottom();
+          res(val);
+          return;
+        }
+
+        const prefix = shellMultilineBuf.length === 0 ? '>>> ' : '... ';
+        appendShellPromptRecord(prefix, val);
+        if (val.trim()) { shellHistory.push(val); shellHistoryIdx = -1; }
+
+        if (shellMultilineBuf.length > 0) {
+          if (!val.trim()) {
+            const block = shellMultilineBuf.join('\n');
+            shellMultilineBuf = [];
+            isRunning = true; shellInputRow.style.display = 'none';
+            await executePythonCode(block, '<pyshell>', true);
+            finishExecution(true); shellInput.focus();
+          } else {
+            shellMultilineBuf.push(val);
+            shellPromptPrefix.textContent = '... ';
+            shellInput.value = '    ';
+          }
+          return;
+        }
+        if (!val.trim()) return;
+        if (val.trimEnd().endsWith(':')) {
+          shellMultilineBuf.push(val);
+          shellPromptPrefix.textContent = '... ';
+          shellInput.value = '    ';
+          return;
+        }
+        isRunning = true; shellInputRow.style.display = 'none';
+        await executePythonCode(val, '<pyshell>', true);
+        finishExecution(true); shellInput.focus();
+      });
+
+      shellBody.addEventListener('click', () => {
+        if (window.getSelection().toString().length === 0) shellInput.focus();
+      });
+
+      /* ============================================================
+         7. EDITOR, UNDO/REDO, TABS, SIDEBAR, FILES, FIND/REPLACE
+         ============================================================ */
+      function renderLineNumbers() {
+        const lineCount = codeInputEl.value.split('\n').length;
+        let html = '';
+        for (let i = 1; i <= lineCount; i++) {
+          html += `<div class="ln-row${currentErrorLine === i ? ' has-error' : ''}">${i}</div>`;
+        }
+        lineNumbersEl.innerHTML = html;
+      }
+
+      function renderEditor() {
+        const raw = codeInputEl.value;
+        if (currentErrorLine) {
+          const lines = raw.split('\n');
+          const htmlLines = lines.map((line, idx) => {
+            const hl = highlightPython(line).replace(/\n$/, '');
+            return idx + 1 === currentErrorLine ? `<span class="err-line-highlight">${hl || ' '}</span>` : hl;
+          });
+          codeHighlightEl.innerHTML = htmlLines.join('\n') + (raw.endsWith('\n') || raw.length === 0 ? '\n' : '');
+        } else {
+          codeHighlightEl.innerHTML = highlightPython(raw);
+        }
+        renderLineNumbers();
+        syncScroll();
+        updateCursorStatus();
+      }
+
+      function syncScroll() {
+        codeHighlightEl.scrollTop = codeInputEl.scrollTop;
+        codeHighlightEl.scrollLeft = codeInputEl.scrollLeft;
+        lineNumbersEl.scrollTop = codeInputEl.scrollTop;
+      }
+
+      function updateCursorStatus() {
+        const pos = codeInputEl.selectionStart || 0;
+        const lines = codeInputEl.value.slice(0, pos).split('\n');
+        statusLnCol.textContent = `Ln: ${lines.length}   Col: ${lines[lines.length - 1].length}`;
+      }
+
+      function pushUndoState(tab, val) {
+        if (!tab.undoStack) tab.undoStack = [];
+        if (!tab.redoStack) tab.redoStack = [];
+        if (tab.undoStack[tab.undoStack.length - 1] !== val) {
+          tab.undoStack.push(val);
+          if (tab.undoStack.length > 100) tab.undoStack.shift();
+          tab.redoStack = [];
+        }
+      }
+
+      function performUndo() {
+        const tab = getActiveTab();
+        if (!tab.undoStack || tab.undoStack.length <= 1) {
+          showToast(settings.lang === 'ar' ? 'لا يوجد تراجع إضافي' : 'Nothing to undo');
+          return;
+        }
+        tab.redoStack.push(tab.undoStack.pop());
+        const prev = tab.undoStack[tab.undoStack.length - 1];
+        tab.code = prev; codeInputEl.value = prev;
+        renderEditor(); codeInputEl.focus();
+      }
+
+      function performRedo() {
+        const tab = getActiveTab();
+        if (!tab.redoStack || !tab.redoStack.length) {
+          showToast(settings.lang === 'ar' ? 'لا يوجد إعادة إضافية' : 'Nothing to redo');
+          return;
+        }
+        const next = tab.redoStack.pop();
+        tab.undoStack.push(next);
+        tab.code = next; codeInputEl.value = next;
+        renderEditor(); codeInputEl.focus();
+      }
+
+      function renderSidebar() {
+        sidebarTree.innerHTML = '';
+        const openSec = document.createElement('div');
+        openSec.className = 'tree-section-label';
+        openSec.textContent = t('sidebar_open');
+        sidebarTree.appendChild(openSec);
+
+        tabs.forEach(tb => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'tree-item' + (tb.id === activeTabId ? ' active' : '');
+          item.innerHTML = `<span class="tree-py-badge">PY</span><span>${escapeHtml((tb.modified ? '*' : '') + tb.name)}</span>`;
+          item.addEventListener('click', () => {
+            switchTab(tb.id);
+            if (window.innerWidth <= 820) projectSidebar.classList.remove('visible');
+          });
+          sidebarTree.appendChild(item);
+        });
+
+        const exSec = document.createElement('div');
+        exSec.className = 'tree-section-label';
+        exSec.textContent = t('sidebar_examples');
+        sidebarTree.appendChild(exSec);
+
+        Object.values(EXAMPLES).forEach(ex => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'tree-item';
+          item.innerHTML = `<span class="tree-py-badge">EX</span><span>${escapeHtml(ex.name)}</span>`;
+          item.addEventListener('click', () => {
+            createNewTab(ex.name, ex.code, false);
+            if (window.innerWidth <= 820) projectSidebar.classList.remove('visible');
+          });
+          sidebarTree.appendChild(item);
+        });
+      }
+
+      function updateTitleAndTabs() {
+        const tab = getActiveTab();
+        const star = tab.modified ? '*' : '';
+        windowTitle.textContent = `${star}${tab.name}${star} - ${settings.ide === 'pycharm' ? 'PyCharm 2026' : 'Python 3.12 (IDLE)'}`;
+        fileTabsEl.innerHTML = '';
+        tabs.forEach(tb => {
+          const btn = document.createElement('div');
+          btn.className = 'file-tab' + (tb.id === activeTabId ? ' active' : '');
+          const label = document.createElement('span');
+          label.textContent = (tb.modified ? '*' : '') + tb.name;
+          btn.appendChild(label);
+          if (tabs.length > 1) {
+            const close = document.createElement('span');
+            close.className = 'file-tab-close';
+            close.textContent = '×';
+            close.addEventListener('click', (e) => { e.stopPropagation(); closeTab(tb.id); });
+            btn.appendChild(close);
+          }
+          btn.addEventListener('click', () => switchTab(tb.id));
+          fileTabsEl.appendChild(btn);
+        });
+        renderSidebar();
+      }
+
+      function switchTab(id) {
+        const cur = getActiveTab();
+        if (cur) cur.code = codeInputEl.value;
+        activeTabId = id;
+        codeInputEl.value = getActiveTab().code;
+        clearErrorHighlight();
+        renderEditor();
+        updateTitleAndTabs();
+      }
+
+      function createNewTab(name, code = '', modified = false) {
+        const cur = getActiveTab();
+        if (cur) cur.code = codeInputEl.value;
+        const id = 'tab_' + (nextTabCounter++);
+        const finalName = name || `script_${nextTabCounter - 2}.py`;
+        tabs.push({ id, name: finalName, code, modified, undoStack: [code], redoStack: [] });
+        activeTabId = id;
+        codeInputEl.value = code;
+        clearErrorHighlight();
+        renderEditor();
+        updateTitleAndTabs();
+        codeInputEl.focus();
+      }
+
+      function closeTab(id) {
+        if (tabs.length <= 1) {
+          showToast(settings.lang === 'ar' ? 'لا يمكن إغلاق آخر ملف مفتوح' : 'Cannot close last tab');
+          return;
+        }
+        const idx = tabs.findIndex(tb => tb.id === id);
+        if (idx === -1) return;
+        tabs.splice(idx, 1);
+        if (activeTabId === id) {
+          activeTabId = tabs[Math.max(0, idx - 1)].id;
+          codeInputEl.value = getActiveTab().code;
+          clearErrorHighlight();
+          renderEditor();
+        }
+        updateTitleAndTabs();
+      }
+
+      codeInputEl.addEventListener('input', () => {
+        const tab = getActiveTab();
+        tab.code = codeInputEl.value;
+        pushUndoState(tab, tab.code);
+        if (!tab.modified) { tab.modified = true; updateTitleAndTabs(); }
+        if (currentErrorLine) clearErrorHighlight();
+        renderEditor();
+      });
+      codeInputEl.addEventListener('scroll', syncScroll);
+      codeInputEl.addEventListener('click', updateCursorStatus);
+      codeInputEl.addEventListener('keyup', updateCursorStatus);
+
+      codeInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          if (e.shiftKey) dedentSelection();
+          else if (codeInputEl.selectionStart !== codeInputEl.selectionEnd) indentSelection();
+          else insertAtCursor('    ');
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const val = codeInputEl.value, pos = codeInputEl.selectionStart;
+          const ls = val.lastIndexOf('\n', pos - 1) + 1;
+          const curLine = val.slice(ls, pos);
+          const spaces = curLine.match(/^\s*/)[0];
+          const extra = curLine.trimEnd().endsWith(':') ? '    ' : '';
+          insertAtCursor('\n' + spaces + extra);
+        }
+      });
+
+      function insertAtCursor(text) {
+        const s = codeInputEl.selectionStart, e = codeInputEl.selectionEnd, val = codeInputEl.value;
+        codeInputEl.value = val.slice(0, s) + text + val.slice(e);
+        codeInputEl.selectionStart = codeInputEl.selectionEnd = s + text.length;
+        codeInputEl.dispatchEvent(new Event('input'));
+      }
+
+      /* Auto-Close Brackets & Quotes: (), [], {}, "", '' (Desktop + iPad Touch Safe!) */
+      const AUTO_PAIRS = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
+      const CLOSING_CHARS = new Set([')', ']', '}', '"', "'"]);
+
+      function handleAutoPairChar(el, ch, e) {
+        const val = el.value;
+        const s = el.selectionStart;
+        const end = el.selectionEnd;
+        const nextChar = val[end] || '';
+
+        // 1. Skip-over closing bracket/quote if already right in front of cursor (no selection)
+        if (s === end && CLOSING_CHARS.has(ch) && nextChar === ch) {
+          // For quotes, skip over; for ), ], }, always skip over
+          e.preventDefault();
+          el.selectionStart = el.selectionEnd = s + 1;
+          return true;
+        }
+
+        // 2. Opening bracket or quote -> insert pair or wrap selected text
+        if (AUTO_PAIRS[ch]) {
+          const closeCh = AUTO_PAIRS[ch];
+          // Avoid auto-pairing apostrophe right after a word letter (e.g. don't) when no selection
+          if (ch === "'" && s === end && s > 0 && /[A-Za-z0-9_]/.test(val[s - 1])) {
+            return false;
+          }
+          e.preventDefault();
+          const selected = val.slice(s, end);
+          el.value = val.slice(0, s) + ch + selected + closeCh + val.slice(end);
+          if (s !== end) {
+            el.selectionStart = s + 1;
+            el.selectionEnd = end + 1;
+          } else {
+            el.selectionStart = el.selectionEnd = s + 1;
+          }
+          el.dispatchEvent(new Event('input'));
+          return true;
+        }
+        return false;
+      }
+
+      function attachAutoClose(el) {
+        el.addEventListener('keydown', (e) => {
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          // Smart Backspace: delete both empty pair chars at once (e.g. (|) or "|")
+          if (e.key === 'Backspace' && el.selectionStart === el.selectionEnd && el.selectionStart > 0) {
+            const pos = el.selectionStart;
+            const prev = el.value[pos - 1];
+            const next = el.value[pos];
+            if (AUTO_PAIRS[prev] && AUTO_PAIRS[prev] === next) {
+              e.preventDefault();
+              el.value = el.value.slice(0, pos - 1) + el.value.slice(pos + 1);
+              el.selectionStart = el.selectionEnd = pos - 1;
+              el.dispatchEvent(new Event('input'));
+              return;
+            }
+          }
+          if (e.key && e.key.length === 1 && (AUTO_PAIRS[e.key] || CLOSING_CHARS.has(e.key))) {
+            handleAutoPairChar(el, e.key, e);
+          }
+        });
+
+        // iPad / Mobile soft-keyboard fallback via beforeinput
+        el.addEventListener('beforeinput', (e) => {
+          if (e.inputType === 'insertText' && e.data && e.data.length === 1) {
+            if (AUTO_PAIRS[e.data] || CLOSING_CHARS.has(e.data)) {
+              handleAutoPairChar(el, e.data, e);
+            }
+          }
+        });
+      }
+
+      attachAutoClose(codeInputEl);
+      attachAutoClose(shellInput);
+
+      function transformSelectedLines(fn) {
+        const val = codeInputEl.value, s = codeInputEl.selectionStart, e = codeInputEl.selectionEnd;
+        const ls = val.lastIndexOf('\n', s - 1) + 1;
+        let le = val.indexOf('\n', e);
+        if (le === -1) le = val.length;
+        const transformed = val.slice(ls, le).split('\n').map(fn).join('\n');
+        codeInputEl.value = val.slice(0, ls) + transformed + val.slice(le);
+        codeInputEl.selectionStart = ls;
+        codeInputEl.selectionEnd = ls + transformed.length;
+        codeInputEl.dispatchEvent(new Event('input'));
+      }
+
+      function indentSelection() { transformSelectedLines(l => '    ' + l); }
+      function dedentSelection() { transformSelectedLines(l => l.replace(/^ {1,4}|\t/, '')); }
+      function commentSelection() { transformSelectedLines(l => '##' + l); }
+      function uncommentSelection() { transformSelectedLines(l => l.replace(/^(\s*)##?/, '$1')); }
+
+      function saveCurrentFile() {
+        const tab = getActiveTab();
+        tab.code = codeInputEl.value;
+        const map = loadSavedFilesMap();
+        map[tab.name] = { code: tab.code, updatedAt: new Date().toISOString() };
+        saveFilesMap(map);
+        tab.modified = false;
+        updateTitleAndTabs();
+        showToast(`${t('saved_msg')}: ${tab.name}`);
+      }
+
+      function openSaveAsModal() {
+        document.getElementById('saveAsInput').value = getActiveTab().name;
+        openModal('modalSaveAs');
+        setTimeout(() => document.getElementById('saveAsInput').select(), 50);
+      }
+
+      function confirmSaveAs() {
+        let name = document.getElementById('saveAsInput').value.trim();
+        if (!name) return;
+        if (!name.endsWith('.py')) name += '.py';
+        getActiveTab().name = name;
+        saveCurrentFile();
+        closeModal('modalSaveAs');
+      }
+
+      function downloadPyFile(fname, content) {
+        const blob = new Blob([content], { type: 'text/x-python;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname.endsWith('.py') ? fname : fname + '.py';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast((settings.lang === 'ar' ? 'تم تنزيل: ' : 'Downloaded: ') + a.download);
+      }
+
+      function openSavedFilesModal() {
+        const map = loadSavedFilesMap();
+        const listEl = document.getElementById('savedFilesList');
+        const names = Object.keys(map).sort();
+        listEl.innerHTML = '';
+        if (!names.length) {
+          listEl.innerHTML = `<p style="color:var(--modal-muted);">${t('no_saved_files')}</p>`;
+        } else {
+          names.forEach(fname => {
+            const row = document.createElement('div');
+            row.className = 'saved-file-item';
+            const label = document.createElement('span');
+            label.className = 'saved-file-name';
+            label.textContent = fname;
+            label.addEventListener('click', () => {
+              const ex = tabs.find(tb => tb.name === fname);
+              if (ex) { ex.code = map[fname].code; ex.modified = false; switchTab(ex.id); }
+              else createNewTab(fname, map[fname].code, false);
+              closeModal('modalSavedFiles');
+            });
+            const openBtn = document.createElement('button');
+            openBtn.className = 'tb-btn';
+            openBtn.textContent = settings.lang === 'ar' ? 'فتح' : 'Open';
+            openBtn.addEventListener('click', () => label.click());
+
+            const dlBtn = document.createElement('button');
+            dlBtn.className = 'tb-btn';
+            dlBtn.textContent = '⬇ .py';
+            dlBtn.addEventListener('click', () => downloadPyFile(fname, map[fname].code));
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'tb-btn';
+            delBtn.textContent = settings.lang === 'ar' ? 'حذف' : 'Delete';
+            delBtn.addEventListener('click', () => { delete map[fname]; saveFilesMap(map); openSavedFilesModal(); });
+
+            row.appendChild(label); row.appendChild(openBtn); row.appendChild(dlBtn); row.appendChild(delBtn);
+            listEl.appendChild(row);
+          });
+        }
+        openModal('modalSavedFiles');
+      }
+
+      document.getElementById('diskFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => createNewTab(file.name, String(reader.result || ''), false);
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      function openFindBar() { findBar.classList.add('open'); findInput.focus(); findInput.select(); updateFindCount(); }
+      function updateFindCount() { const q = findInput.value; findCount.textContent = q ? String(codeInputEl.value.split(q).length - 1) : ''; }
+      function findNext() {
+        const q = findInput.value; if (!q) return;
+        let idx = codeInputEl.value.indexOf(q, codeInputEl.selectionEnd);
+        if (idx === -1) idx = codeInputEl.value.indexOf(q, 0);
+        if (idx !== -1) { codeInputEl.focus(); codeInputEl.setSelectionRange(idx, idx + q.length); updateCursorStatus(); }
+      }
+      function replaceOne() {
+        const q = findInput.value; if (!q) return;
+        if (codeInputEl.value.slice(codeInputEl.selectionStart, codeInputEl.selectionEnd) === q) { insertAtCursor(replaceInput.value); updateFindCount(); }
+        findNext();
+      }
+      function replaceAll() {
+        const q = findInput.value; if (!q) return;
+        codeInputEl.value = codeInputEl.value.split(q).join(replaceInput.value);
+        codeInputEl.dispatchEvent(new Event('input')); updateFindCount();
+      }
+
+      function gotoLine(lineNum) {
+        const lines = codeInputEl.value.split('\n');
+        const clamped = Math.max(1, Math.min(lines.length, parseInt(lineNum, 10) || 1));
+        let pos = 0;
+        for (let i = 0; i < clamped - 1; i++) pos += lines[i].length + 1;
+        if (settings.viewMode === 'shell') setViewMode('editor');
+        codeInputEl.focus();
+        codeInputEl.setSelectionRange(pos, pos + lines[clamped - 1].length);
+        const lh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--code-lh')) || 22;
+        codeInputEl.scrollTop = Math.max(0, (clamped - 3) * lh);
+        syncScroll(); updateCursorStatus();
+      }
+
+      /* ============================================================
+         8. COMMAND DISPATCHER & SETTINGS
+         ============================================================ */
+      function executeCommand(cmd) {
+        switch (cmd) {
+          case 'new-file': createNewTab(); break;
+          case 'open-disk': document.getElementById('diskFileInput').click(); break;
+          case 'open-saved': openSavedFilesModal(); break;
+          case 'save-file': saveCurrentFile(); break;
+          case 'save-as': openSaveAsModal(); break;
+          case 'download-py': downloadPyFile(getActiveTab().name, codeInputEl.value); break;
+          case 'close-tab': closeTab(activeTabId); break;
+          case 'undo': performUndo(); break;
+          case 'redo': performRedo(); break;
+          case 'cut': {
+            codeInputEl.focus();
+            const s = codeInputEl.selectionStart, e = codeInputEl.selectionEnd;
+            const sel = s !== e ? codeInputEl.value.slice(s, e) : codeInputEl.value;
+            internalClipboard = sel;
+            if (navigator.clipboard) navigator.clipboard.writeText(sel).catch(() => document.execCommand('copy'));
+            else document.execCommand('copy');
+            if (s !== e) insertAtCursor('');
+            showToast(settings.lang === 'ar' ? 'تم القص' : 'Cut');
+            break;
+          }
+          case 'copy': {
+            codeInputEl.focus();
+            const s = codeInputEl.selectionStart, e = codeInputEl.selectionEnd;
+            const sel = s !== e ? codeInputEl.value.slice(s, e) : codeInputEl.value;
+            internalClipboard = sel;
+            if (navigator.clipboard) navigator.clipboard.writeText(sel).catch(() => document.execCommand('copy'));
+            else document.execCommand('copy');
+            showToast(t('copied_msg'));
+            break;
+          }
+          case 'paste': {
+            codeInputEl.focus();
+            if (navigator.clipboard && navigator.clipboard.readText) {
+              navigator.clipboard.readText().then(txt => insertAtCursor(txt || internalClipboard)).catch(() => { if (internalClipboard) insertAtCursor(internalClipboard); });
+            } else if (internalClipboard) insertAtCursor(internalClipboard);
+            break;
+          }
+          case 'select-all': codeInputEl.focus(); codeInputEl.select(); break;
+          case 'find': openFindBar(); break;
+          case 'goto-line': openModal('modalGotoLine'); setTimeout(() => document.getElementById('gotoLineInput').select(), 50); break;
+          case 'indent': indentSelection(); break;
+          case 'dedent': dedentSelection(); break;
+          case 'comment': commentSelection(); break;
+          case 'uncomment': uncommentSelection(); break;
+          case 'run-module': runModule(false); break;
+          case 'run-selection': runModule(true); break;
+          case 'check-module': checkModuleSyntax(); break;
+          case 'focus-shell': if (settings.viewMode === 'editor') setViewMode('split'); shellInput.focus(); break;
+          case 'restart-shell': restartShell(); break;
+          case 'interrupt': interruptExecution(); break;
+          case 'show-vars': {
+            const keys = Object.keys(shellEnv).filter(k => typeof shellEnv[k] !== 'function');
+            if (settings.viewMode === 'editor') setViewMode('split');
+            if (!keys.length) appendShellLine(settings.lang === 'ar' ? '# لا توجد متغيرات حالياً — شغّل الكود أولاً' : '# No active variables yet — run code first', 'shell-meta');
+            else {
+              appendShellLine('# Active Variables:', 'shell-restart');
+              keys.forEach(k => appendShellLine(`  ${k} = ${JSON.stringify(shellEnv[k])}`, 'shell-stdout'));
+            }
+            break;
+          }
+          case 'clear-shell': clearShellUI(); shellInput.focus(); break;
+          case 'toggle-linenums': settings.showLineNumbers = !settings.showLineNumbers; applyAllSettings(); break;
+          case 'toggle-split-dir':
+            settings.verticalSplit = !settings.verticalSplit;
+            editorPane.style.flex = ''; shellPane.style.flex = '';
+            applyAllSettings(); break;
+          case 'configure-idle': openModal('modalConfig'); break;
+          case 'about-idle': openModal('modalAbout'); break;
+          default:
+            if (EXAMPLES[cmd]) createNewTab(EXAMPLES[cmd].name, EXAMPLES[cmd].code, false);
+        }
+      }
+
+      function applyAllSettings() {
+        document.body.setAttribute('data-ide', settings.ide);
+        document.body.setAttribute('data-theme', settings.theme);
+        document.documentElement.setAttribute('lang', settings.lang);
+        document.documentElement.setAttribute('dir', settings.lang === 'ar' ? 'rtl' : 'ltr');
+
+        const zoom = Math.max(70, Math.min(220, Math.round(settings.zoomPct || 100)));
+        settings.zoomPct = zoom;
+        const px = Math.max(10, Math.round((settings.fontSize * zoom) / 100));
+        const lh = Math.round(px * 1.57);
+        document.documentElement.style.setProperty('--code-size', px + 'px');
+        document.documentElement.style.setProperty('--code-lh', lh + 'px');
+        document.getElementById('btnZoomReset').textContent = zoom + '%';
+
+        const isPyCharm = settings.ide === 'pycharm';
+        logoIdle.style.display = isPyCharm ? 'none' : 'block';
+        logoPycharm.style.display = isPyCharm ? 'block' : 'none';
+        btnIdeIdle.classList.toggle('active', !isPyCharm);
+        btnIdePycharm.classList.toggle('active', isPyCharm);
+        btnToggleSidebar.style.display = isPyCharm ? 'inline-flex' : 'none';
+        projectSidebar.classList.toggle('visible', isPyCharm && settings.sidebarOpen && window.innerWidth > 820);
+        workspace.classList.toggle('layout-vertical', settings.verticalSplit);
+
+        shellPaneTitle.textContent = isPyCharm
+          ? (settings.lang === 'ar' ? 'وحدة التحكم — PyCharm Run' : 'Run Console — PyCharm')
+          : (settings.lang === 'ar' ? 'شل بايثون — IDLE Shell 3.12' : 'IDLE Shell 3.12');
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (I18N[settings.lang][k]) el.textContent = I18N[settings.lang][k];
+        });
+
+        btnLangToggle.textContent = t('lang_btn');
+        btnThemeToggle.textContent = settings.theme === 'dark' ? t('theme_light') : t('theme_dark');
+        engineStatusText.textContent = t('engine_ready');
+        document.getElementById('aboutDesc').textContent = t('about_desc');
+        lineNumbersEl.classList.toggle('hidden', !settings.showLineNumbers);
+
+        statusIdeLabel.textContent = isPyCharm
+          ? (settings.theme === 'dark' ? 'PyCharm Darcula' : 'PyCharm Light')
+          : (settings.theme === 'dark' ? 'IDLE Dark' : 'IDLE Classic');
+        if (!isRunning) statusMessage.textContent = t('ready_msg');
+
+        document.getElementById('cfgIde').value = settings.ide;
+        document.getElementById('cfgTheme').value = settings.theme;
+        document.getElementById('cfgLang').value = settings.lang;
+        document.getElementById('cfgFontSize').value = settings.fontSize;
+        document.getElementById('cfgFontSizeVal').textContent = settings.fontSize + 'px';
+        document.getElementById('cfgLineNumbers').checked = settings.showLineNumbers;
+
+        setViewMode(settings.viewMode, false);
+        updateTitleAndTabs();
+        persistSettings();
+      }
+
+      function setViewMode(mode, save = true) {
+        settings.viewMode = mode;
+        workspace.classList.remove('mode-split', 'mode-editor', 'mode-shell');
+        workspace.classList.add('mode-' + mode);
+        btnModeSplit.classList.toggle('active-mode', mode === 'split');
+        btnModeEditor.classList.toggle('active-mode', mode === 'editor');
+        btnModeShell.classList.toggle('active-mode', mode === 'shell');
+        btnBackToCode.style.display = mode === 'shell' ? 'inline-block' : 'none';
+        if (save) persistSettings();
+      }
+
+      function setZoom(pct) { settings.zoomPct = Math.max(70, Math.min(220, Math.round(pct))); applyAllSettings(); }
+      function adjustZoom(delta) { setZoom((settings.zoomPct || 100) + delta); }
+
+      /* ============================================================
+         9. WIRING: FIRST-TAP RUN, PINCH-TO-ZOOM, FULLSCREEN, MODALS
+         ============================================================ */
+      let lastRunTrigger = 0;
+      function triggerRunOnce(e) {
+        const now = Date.now();
+        if (now - lastRunTrigger < 350) return;
+        lastRunTrigger = now;
+        if (e && e.type === 'pointerdown') { e.preventDefault(); codeInputEl.blur(); }
+        closeMenuPortal();
+        runModule(false);
+        setTimeout(scrollShellToBottom, 120);
+      }
+      btnRunModule.addEventListener('pointerdown', triggerRunOnce);
+      btnRunModule.addEventListener('click', triggerRunOnce);
+
+      // 2-Finger Pinch-to-Zoom on Editor & Shell
+      let pinchStartDist = 0, pinchStartZoom = 100;
+      [editorPane, shellPane].forEach(pane => {
+        pane.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 2) {
+            pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+            pinchStartZoom = settings.zoomPct || 100;
+          }
+        }, { passive: true });
+        pane.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 2 && pinchStartDist > 0) {
+            const cur = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+            setZoom(pinchStartZoom * (cur / pinchStartDist));
+          }
+        }, { passive: true });
+        pane.addEventListener('touchend', () => { pinchStartDist = 0; }, { passive: true });
+      });
+
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => document.body.classList.toggle('focus-fullscreen'));
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else {
+          document.body.classList.toggle('focus-fullscreen');
+        }
+      });
+
+      // Splitter Drag
+      let draggingSplit = false;
+      splitter.addEventListener('pointerdown', (e) => {
+        draggingSplit = true; splitter.classList.add('dragging'); splitter.setPointerCapture(e.pointerId);
+      });
+      splitter.addEventListener('pointermove', (e) => {
+        if (!draggingSplit) return;
+        const rect = workspace.getBoundingClientRect();
+        const isVert = workspace.classList.contains('layout-vertical') || window.innerWidth <= 820;
+        const pct = Math.max(20, Math.min(80, isVert ? ((e.clientY - rect.top) / rect.height) * 100 : ((e.clientX - rect.left) / rect.width) * 100));
+        editorPane.style.flex = `0 0 ${pct}%`;
+        shellPane.style.flex = `1 1 ${100 - pct}%`;
+      });
+      splitter.addEventListener('pointerup', () => { draggingSplit = false; splitter.classList.remove('dragging'); });
+
+      // Modals
+      function openModal(id) { document.getElementById(id).classList.add('open'); }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+      document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
+      document.querySelectorAll('.modal-backdrop').forEach(b => b.addEventListener('click', (e) => { if (e.target === b) b.classList.remove('open'); }));
+
+      // Buttons
+      btnIdeIdle.addEventListener('click', () => { settings.ide = 'idle'; settings.verticalSplit = false; editorPane.style.flex = ''; shellPane.style.flex = ''; applyAllSettings(); printBanner(); });
+      btnIdePycharm.addEventListener('click', () => { settings.ide = 'pycharm'; settings.verticalSplit = true; editorPane.style.flex = ''; shellPane.style.flex = ''; applyAllSettings(); printBanner(); });
+      btnLangToggle.addEventListener('click', () => { settings.lang = settings.lang === 'ar' ? 'en' : 'ar'; applyAllSettings(); });
+      btnThemeToggle.addEventListener('click', () => { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; applyAllSettings(); });
+      btnToggleSidebar.addEventListener('click', () => { settings.sidebarOpen = !settings.sidebarOpen; projectSidebar.classList.toggle('visible', settings.sidebarOpen); persistSettings(); });
+
+      document.getElementById('btnCheckSyntax').addEventListener('click', checkModuleSyntax);
+      document.getElementById('btnNewFile').addEventListener('click', () => createNewTab());
+      document.getElementById('btnAddTab').addEventListener('click', () => createNewTab());
+      document.getElementById('btnSidebarNew').addEventListener('click', () => createNewTab());
+      document.getElementById('btnSaveFile').addEventListener('click', saveCurrentFile);
+      document.getElementById('btnDownloadPy').addEventListener('click', () => downloadPyFile(getActiveTab().name, codeInputEl.value));
+      document.getElementById('btnRestartShell').addEventListener('click', restartShell);
+      document.getElementById('btnShellRestartMini').addEventListener('click', restartShell);
+      document.getElementById('btnClearShell').addEventListener('click', clearShellUI);
+      document.getElementById('btnShellClearMini').addEventListener('click', clearShellUI);
+      btnBackToCode.addEventListener('click', () => setViewMode('editor'));
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => adjustZoom(10));
+      document.getElementById('btnZoomOut').addEventListener('click', () => adjustZoom(-10));
+      document.getElementById('btnZoomReset').addEventListener('click', () => setZoom(100));
+
+      btnModeSplit.addEventListener('click', () => setViewMode('split'));
+      btnModeEditor.addEventListener('click', () => setViewMode('editor'));
+      btnModeShell.addEventListener('click', () => { setViewMode('shell'); shellInput.focus(); });
+
+      document.getElementById('btnJumpToError').addEventListener('click', () => { if (currentErrorLine) gotoLine(currentErrorLine); });
+      document.getElementById('btnCloseErrDiag').addEventListener('click', clearErrorHighlight);
+
+      findInput.addEventListener('input', updateFindCount);
+      findInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') findNext(); });
+      document.getElementById('btnFindNext').addEventListener('click', findNext);
+      document.getElementById('btnReplaceOne').addEventListener('click', replaceOne);
+      document.getElementById('btnReplaceAll').addEventListener('click', replaceAll);
+      document.getElementById('btnCloseFind').addEventListener('click', () => findBar.classList.remove('open'));
+
+      document.getElementById('cfgIde').addEventListener('change', (e) => { settings.ide = e.target.value; settings.verticalSplit = (settings.ide === 'pycharm'); applyAllSettings(); printBanner(); });
+      document.getElementById('cfgTheme').addEventListener('change', (e) => { settings.theme = e.target.value; applyAllSettings(); });
+      document.getElementById('cfgLang').addEventListener('change', (e) => { settings.lang = e.target.value; applyAllSettings(); });
+      document.getElementById('cfgFontSize').addEventListener('input', (e) => { settings.fontSize = parseInt(e.target.value, 10); applyAllSettings(); });
+      document.getElementById('cfgLineNumbers').addEventListener('change', (e) => { settings.showLineNumbers = e.target.checked; applyAllSettings(); });
+
+      document.getElementById('btnConfirmSaveAs').addEventListener('click', confirmSaveAs);
+      document.getElementById('saveAsInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmSaveAs(); });
+      document.getElementById('btnConfirmGoto').addEventListener('click', () => { gotoLine(document.getElementById('gotoLineInput').value); closeModal('modalGotoLine'); });
+      document.getElementById('gotoLineInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { gotoLine(document.getElementById('gotoLineInput').value); closeModal('modalGotoLine'); } });
+
+      // Global Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'F5') { e.preventDefault(); runModule(e.shiftKey); }
+        else if (e.key === 'F1') { e.preventDefault(); openModal('modalAbout'); }
+        else if ((e.ctrlKey || e.metaKey) && e.key === 'F6') { e.preventDefault(); restartShell(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); e.shiftKey ? openSaveAsModal() : saveCurrentFile(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); openFindBar(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') { e.preventDefault(); clearShellUI(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key === ']') { e.preventDefault(); indentSelection(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key === '[') { e.preventDefault(); dedentSelection(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && document.activeElement === codeInputEl) { e.preventDefault(); e.shiftKey ? performRedo() : performUndo(); }
+        else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && document.activeElement === codeInputEl) { e.preventDefault(); performRedo(); }
+        else if ((e.ctrlKey || e.metaKey) && (e.key === '=' || e.key === '+')) { e.preventDefault(); adjustZoom(10); }
+        else if ((e.ctrlKey || e.metaKey) && e.key === '-') { e.preventDefault(); adjustZoom(-10); }
+        else if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); setZoom(100); }
+        else if (e.altKey && e.key.toLowerCase() === 'x') { e.preventDefault(); checkModuleSyntax(); }
+        else if (e.altKey && e.key === '3') { e.preventDefault(); commentSelection(); }
+        else if (e.altKey && e.key === '4') { e.preventDefault(); uncommentSelection(); }
+        else if (e.altKey && e.key.toLowerCase() === 'g') { e.preventDefault(); openModal('modalGotoLine'); }
+        else if (e.key === 'Escape') {
+          closeMenuPortal();
+          findBar.classList.remove('open');
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        }
+      });
+
+      /* ============================================================
+         10. INIT
+         ============================================================ */
+      loadSettings();
+      codeInputEl.value = tabs[0].code;
+      applyAllSettings();
+      renderEditor();
+      printBanner();
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

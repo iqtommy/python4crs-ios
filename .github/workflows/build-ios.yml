@@ -1,0 +1,56 @@
+name: Build python4crs IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies & Add iOS
+        run: |
+          npm install
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Set App Name & Icon (4crs.png)
+        run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName python4crs" ios/App/App/Info.plist || \
+          /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string python4crs" ios/App/App/Info.plist
+          sips -s format png -z 1024 1024 4crs.png --out icon1024.png
+          for f in ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png; do
+            cp icon1024.png "$f"
+          done
+
+      - name: Build Unsigned Release .app
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package python4crs.ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr python4crs.ipa Payload
+
+      - name: Upload python4crs.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: python4crs-ipa
+          path: python4crs.ipa
